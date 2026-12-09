@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131B2B">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f9f6">
+<meta name="color-scheme" content="dark light">
+<title>التصميم الإقناعي</title>
+<meta name="claude:search" content="موقع عربي تفاعلي عن التصميم الإقناعي وتقنيات الإقناع في تجربة المستخدم: قانون هيك، تدرّج الهدف، الخيار الافتراضي، نموذج فوغ B=MAP، الدليل الاجتماعي، الندرة والخوف من الخسارة، والجمالية. مقارنات واجهات أقل وأكثر إقناعاً، ونشاط تفاعلي. مليء بالحركة: شاشة تحميل، WebGL، Three.js، GSAP، Lottie، تمرير أفقي ومثبّت.">
+<link rel="preload" href="fonts/readex-pro-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/readex-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/readex-pro-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/readex-pro-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"Readex Pro";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/readex-pro-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE occasion: a lively talk turned into an interactive site, confident and playful
+   IDEA the slide deck's cursor-with-ripple: every element reacts like a well-designed button
+   PICTURE aurora WebGL hero with Lottie cursor; phone mockups compared with a reveal slider; Fogg chart drawn by scroll
+   COLOUR navy #131B2B ground, slate #2F4A63, teal #5B91A3, mint #CFEAE0; coral only for "less persuasive"
+   TYPE Readex Pro display + IBM Plex Sans Arabic text
+   LAYOUT nav; hero; ticker; what; pinned Fogg story; Hick physics; horizontal gallery; value expand; index; social; aesthetics; CTA */
+:root{color-scheme:light dark;--bg:light-dark(#f2f9f6,#131B2B);--surf:light-dark(#ffffff,#1a2438);--line:light-dark(#cfe2db,#2F4A63);--ink:light-dark(#131B2B,#e6f2ee);--mut:light-dark(#4a6370,#9fbcc4);--hi:light-dark(#2F4A63,#CFEAE0);--on:light-dark(#eaf6f1,#131B2B);--t:#5B91A3;--m:#CFEAE0;--n:#131B2B;--s:#2F4A63;--bad:light-dark(#c2493a,#ff8a7a);--e:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+:root{--fs-0:16px;--fs-1:18px;--fs-2:21.3px;--fs-3:28.4px;--fs-4:37.9px;--fs-5:50.5px;--fs-6:67.3px;--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:32px;--sp-6:48px;--sp-8:64px;--ok:light-dark(#1d7a4c,#74d6a3);--dur-1:150ms;--dur-2:250ms;--dur-3:450ms}
+html{scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;transition:background .5s,color .5s}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(var(--fs-5),8vw,104px)}
+h2{font-size:clamp(var(--fs-4),4.4vw,var(--fs-6));margin-bottom:var(--sp-2)}
+h3{font-size:var(--fs-2)}
+p{margin:0 0 12px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(64px,9vw,130px) max(5vw,16px)}
+.lead{color:var(--mut);font-size:clamp(var(--fs-1),1.6vw,20px);max-width:62ch;line-height:1.7}
+p{max-width:70ch}
+.en{font-family:"Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 14px "Readex Pro";color:light-dark(#2c6274,#86bccd);margin-bottom:14px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t);animation:pulse 2s 2}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,145,163,.7)}100%{box-shadow:0 0 0 12px rgba(91,145,163,0)}}
+.gt .wi{padding-block:.12em .3em;margin-block:-.12em -.3em}.gt:not(:has(.wi)){padding-block:.1em .25em}
+:is(.gt:not(:has(.wi)),.gt .wi){background:linear-gradient(90deg,var(--t),var(--m),#fff,var(--t));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gt 6s linear 1}
+:root[data-theme=light] :is(.gt:not(:has(.wi)),.gt .wi){background-image:linear-gradient(90deg,var(--s),var(--t),#1d6f83,var(--s))}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) :is(.gt:not(:has(.wi)),.gt .wi){background-image:linear-gradient(90deg,var(--s),var(--t),#1d6f83,var(--s))}}
+@keyframes gt{to{background-position:300% 0}}
+/* noise + cursor + progress */
+#grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+#pb{position:fixed;top:0;inset-inline:0;height:3px;z-index:95;background:linear-gradient(90deg,var(--t),var(--m));transform-origin:right;transform:scaleX(0)}
+.cc,.cc *{cursor:none!important}
+.cc input,.cc textarea{cursor:text!important}
+#cd,#cr{position:fixed;top:0;left:0;z-index:99;pointer-events:none;border-radius:50%;display:none}
+.cc #cd{display:block}.cc #cr{display:grid}#cd,#cr{opacity:0;transition-property:opacity,width,height,margin,background,border-color}.cm #cd,.cm #cr{opacity:1}
+#cd{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--hi)}
+#cr{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid var(--t);place-items:center;font:600 11px "Readex Pro";color:var(--on);transition:width .3s var(--e),height .3s var(--e),margin .3s var(--e),background .3s,border-color .3s}
+#cr.h{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(91,145,163,.2)}
+#cr.v{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--hi);border-color:var(--hi)}
+#cr.d{width:16px;height:16px;margin:-8px 0 0 -8px}
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--n);color:var(--m);display:grid;place-items:center;transition:clip-path .5s cubic-bezier(.8,0,.2,1)}
+#pre.out{clip-path:inset(0 0 100% 0)}
+#pre svg{width:90px;height:110px}
+#pre path{fill:none;stroke:var(--m);stroke-width:3;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s var(--e) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#pre .pc{font:700 clamp(56px,10vw,120px)/1 "Readex Pro";margin-top:16px;text-align:center;direction:ltr}
+#pre .pbar{width:min(260px,60vw);height:2px;background:var(--s);margin:18px auto 0;overflow:hidden}
+#pre .pbar i{display:block;height:100%;background:var(--m);width:0;transition:width .2s}
+#pre .spin{width:22px;height:22px;border:2px solid var(--s);border-top-color:var(--m);border-radius:50%;animation:spin .8s linear infinite;margin:16px auto 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:80;transition:transform .45s var(--e),background .3s}
+nav.hid{transform:translateY(-110%)}
+nav.sol{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:clamp(10px,2.4vw,30px);padding:14px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Readex Pro";margin-inline-end:auto}
+.logo svg{width:26px;height:30px}
+.logo path{fill:var(--t);stroke:var(--hi);stroke-width:2}
+.nl{position:relative;text-decoration:none;font-weight:600;padding:8px 0;display:inline-block}
+.roll{display:inline-block;overflow:hidden;vertical-align:bottom;height:1.75em}
+.roll>span{display:block;transition:transform .45s var(--e)}
+.roll>span::after{content:attr(data-t);display:block;color:var(--t)}
+a:hover .roll>span,button:hover .roll>span,.roll:hover>span{transform:translateY(-50%)}
+.nl::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;background:var(--hi);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--e)}
+.nl.on::after{transform:scaleX(1);transform-origin:right}
+.dd{position:relative}
+.ddm{position:absolute;top:100%;inset-inline-start:-14px;min-width:240px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:8px;display:grid;box-shadow:0 20px 50px -20px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-10px);transition:all .35s var(--e)}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
+.ddm a{padding:8px 12px;border-radius:10px;text-decoration:none;font-size:15px;display:flex;justify-content:space-between;gap:10px;transition:background .2s,padding .3s var(--e)}
+.ddm a:hover{background:var(--bg);padding-inline-start:18px}
+.ddm a small{color:var(--mut);font-family:"Readex Pro"}
+.tgl{position:relative;width:54px;height:30px;outline-offset:4px;border-radius:999px;border:1.5px solid var(--line);background:var(--surf);padding:0;flex:none}
+.tgl i{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:var(--hi);transition:transform .5s cubic-bezier(.5,1.6,.4,1)}
+.tgl[aria-pressed=true] i{transform:translateX(-24px)}
+.ham{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surf);display:none;place-items:center;align-content:center;padding:0}
+.ham span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto;transition:transform .4s var(--e),opacity .3s}
+.mo .ham span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+.mo .ham span:nth-child(2){opacity:0}
+.mo .ham span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+#fm{position:fixed;inset:0;z-index:79;background:var(--n);color:var(--m);clip-path:circle(0 at 40px 40px);transition:clip-path .8s cubic-bezier(.8,0,.2,1);display:flex;flex-direction:column;justify-content:center;padding:100px max(6vw,20px) 40px;overflow:auto}
+.mo #fm{clip-path:circle(150% at 40px 40px)}
+#fm a{font:700 clamp(30px,8vw,56px)/1.25 "Readex Pro";text-decoration:none;display:block;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .6s var(--e)}
+.mo #fm a{opacity:1;transform:none;transition-delay:calc(.25s + var(--i)*.07s)}
+#fm .sub{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px}
+#fm .sub a{font:600 16px "IBM Plex Sans Arabic";color:var(--t)}
+@media(max-width:900px){.nav-l{display:none}.ham{display:grid}}
+/* buttons */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;border:1.5px solid var(--hi);background:transparent;color:var(--hi);font:600 16px "Readex Pro";text-decoration:none;transition:transform var(--dur-1) var(--e),color var(--dur-2),box-shadow var(--dur-2);will-change:transform}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hi);transform:translateY(101%);border-radius:inherit;transition:transform var(--dur-2) var(--e)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}.btn:disabled::before{display:none}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--on)}
+.btn:active{transform:scale(.95)}
+.btn.pri{background:var(--hi);color:var(--on);box-shadow:0 0 0 0 rgba(207,234,224,.5)}
+.btn.pri::before{background:var(--t)}
+.btn.pri:hover{color:#fff;box-shadow:0 10px 40px -8px var(--t)}
+.btn.pri::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.5s 2s infinite}
+@keyframes shine{30%,100%{left:130%}}
+.btn svg{width:20px;height:20px;transition:transform .4s var(--e)}
+.btn:hover svg{transform:translateX(-6px)}
+.btn:hover svg.up{transform:translateY(-4px) rotate(-12deg)}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .7s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+.mag{transition:transform .5s var(--e)}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* reveals */
+html.js [data-r]{opacity:0;transform:translateY(32px);transition:opacity var(--dur-3) var(--e),transform var(--dur-3) var(--e),clip-path .5s var(--e);transition-delay:var(--d,0s)}
+html.js [data-r=r]{transform:translateX(48px)}
+html.js [data-r=l]{transform:translateX(-48px)}
+html.js [data-r=s]{transform:scale(.92)}
+html.js [data-r=c]{opacity:1;transform:none;clip-path:inset(0 0 100% 0 round 24px)}
+html.js [data-r=m]{opacity:1;transform:none}
+html.js [data-r].in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 24px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.28em;margin-bottom:-.28em;padding-top:.1em;margin-top:-.1em}
+.wi{display:inline-block;transition:transform .5s var(--e);transition-delay:calc(var(--d,0s) + var(--k)*60ms)}
+html.js [data-r=m]:not(.in) .wi{transform:translateY(110%)}
+html.js [data-st]>*{opacity:0;transform:translateY(30px);transition:opacity .7s var(--e),transform .7s var(--e);transition-delay:calc(var(--k)*90ms)}
+html.js [data-st].in>*{opacity:1;transform:none}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding-top:110px;background:radial-gradient(120% 80% at 80% 10%,var(--s),var(--n) 60%)}
+:root[data-theme=light] .hero{background:radial-gradient(120% 80% at 80% 10%,#fff,var(--m) 70%)}
+#gl,#pt{position:absolute;inset:0;width:100%;height:100%}
+#pt{pointer-events:none}
+.hero .wrap{position:relative;width:100%;box-sizing:border-box;padding-inline:max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;align-items:center}
+.hero h1{color:var(--ink)}
+.hero h1 .wi{transform:none;transition:none}
+.typed{font:600 clamp(19px,2.2vw,26px) "Readex Pro";color:var(--ink);min-height:1.6em;margin:18px 0 30px}
+.typed::after{content:"";display:inline-block;width:3px;height:1.1em;background:var(--t);margin-inline-start:4px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}.typed.done::after{animation:blink 1s steps(1) 3 forwards;opacity:0}
+@keyframes blink{50%{opacity:0}}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+.hlot{position:relative;aspect-ratio:1;width:min(100%,440px);justify-self:center}
+.hlot>div{width:100%;height:100%;pointer-events:none}
+.fl{position:absolute;pointer-events:none;transition:transform .9s var(--e)}
+.blob{width:120px;height:120px;background:linear-gradient(135deg,var(--t),var(--m));opacity:.75;animation:morph 9s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%}33%{border-radius:70% 30% 46% 54%/30% 29% 71% 70%}66%{border-radius:28% 72% 31% 69%/62% 38% 62% 38%}}
+.ring{width:70px;height:70px;border:2px solid var(--t);border-radius:50%;animation:float 7s ease-in-out infinite}
+.sq{width:46px;height:46px;border-radius:12px;background:var(--s);animation:float 8s ease-in-out infinite reverse}
+@keyframes float{50%{translate:0 -22px;rotate:25deg}}
+.hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;display:grid;justify-items:center;gap:6px;font-size:14px;color:var(--mut);animation:bounce 2s 3}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.hint i{width:24px;height:38px;border:1.5px solid var(--mut);border-radius:14px;position:relative}
+.hint i::after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--mut);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+.hw .hx{opacity:0}
+.hero .hx{transition:opacity 1s}
+/* ticker */
+.mq{overflow:hidden;background:var(--hi);color:var(--on);padding:18px 0;rotate:-1.5deg;margin:-14px 0;scale:1.02;position:relative;z-index:2}
+.mq-t{display:flex;width:max-content;animation:mq 36s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq span{font:700 24px "Readex Pro";padding-inline:26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.mq span::after{content:"";width:12px;height:12px;background:var(--t);border-radius:3px;rotate:45deg}
+@keyframes mq{to{transform:translateX(50%)}}
+/* what */
+.what{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.big{font:700 clamp(90px,17vw,220px)/1 "Readex Pro";color:var(--hi)}
+.eqs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.eqs li{display:flex;align-items:center;gap:16px;font:600 clamp(19px,2.2vw,26px) "Readex Pro";padding:16px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surf);transition:transform .4s var(--e),border-color .3s}
+.eqs li:hover{transform:translateX(-10px);border-color:var(--t)}
+.eqs li:hover .i{animation:wig .5s}
+.eqs .i{width:30px;height:30px;color:var(--t)}
+@keyframes wig{20%{rotate:-14deg}40%{rotate:12deg}60%{rotate:-8deg}80%{rotate:5deg}}
+.cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.cnt div{border-top:2px solid var(--line);padding-top:14px}
+.cnt b{display:block;font:700 clamp(44px,6vw,76px)/1 "Readex Pro";color:var(--hi)}
+.cnt span{color:var(--mut)}
+/* fogg pinned story */
+.fg{position:relative;height:340vh}
+.fg-in{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding:90px max(5vw,16px) 30px;max-width:1340px;margin-inline:auto}
+.chart{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:28px;padding:16px;aspect-ratio:6/4.6}
+.chart svg{width:100%;height:100%;direction:ltr;overflow:visible}
+.chart text{font:600 15px "IBM Plex Sans Arabic";fill:var(--mut)}
+.chart .ax{stroke:var(--ink);stroke-width:3;fill:none}
+#fcur{fill:none;stroke:var(--t);stroke-width:6;stroke-linecap:round}
+.star{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-90deg);transition:all .7s cubic-bezier(.5,1.7,.4,1)}
+.star.on{opacity:1;transform:none}
+.star path{fill:var(--hi)}
+.star text{fill:var(--ink);font:700 16px "Readex Pro"}
+.zone{opacity:0;transition:opacity .6s}
+.zone.on{opacity:1}
+.steps{position:relative;min-height:340px}
+.stp{position:absolute;inset:0;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .7s var(--e);pointer-events:none}
+.stp.on{opacity:1;transform:none;pointer-events:auto}
+.formula{font:700 clamp(48px,7vw,92px)/1.1 "Readex Pro";direction:ltr;display:flex;gap:.18em;justify-content:flex-end;color:var(--hi)}
+.formula span{display:inline-block}
+.dots{display:flex;gap:8px;margin-top:20px}
+.dots i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .4s,width .4s}
+.dots i.on{background:var(--t);width:48px}
+/* hick physics */
+.hk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center}
+.box{position:relative;height:420px;border-radius:28px;background:var(--surf);border:1px solid var(--line);overflow:hidden}
+.box canvas{position:absolute;inset:0;width:100%;height:100%}
+.meter{display:flex;align-items:center;gap:18px;margin:22px 0}
+.meter svg{width:78px;height:78px;flex:none}
+.face circle{fill:var(--hi)}
+.face .ey{fill:var(--on)}
+.face path{fill:none;stroke:var(--on);stroke-width:2.2;stroke-linecap:round}
+.rt b{font:700 clamp(34px,4vw,48px)/1 "Readex Pro";color:var(--hi);display:block;direction:ltr;text-align:right}
+.rt small{color:var(--mut)}
+.mbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--t),var(--bad));width:0;transition:width .5s var(--e)}
+/* horizontal gallery */
+.hs{position:relative;height:420vh}
+.hs-in{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden}
+.hs-head{max-width:1240px;width:100%;margin-inline:auto;padding:70px max(5vw,16px) 0}
+.trk{display:flex;gap:24px;width:max-content;padding-inline:max(5vw,16px);will-change:transform}
+.card{position:relative;width:min(80vw,360px);flex:none;border-radius:28px;background:var(--surf);border:1px solid var(--line);padding:22px;text-decoration:none;transform-style:preserve-3d;transition:transform .5s var(--e),border-color .3s;--mx:50%;--my:50%}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx) var(--my),rgba(91,145,163,.35),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:var(--t)}
+.card .shot{height:270px;border-radius:18px;background:var(--bg);overflow:hidden;display:grid;place-items:start center;padding-top:18px;margin-bottom:16px;position:relative}
+.card .shot .phw{transition:transform .8s var(--e)}
+.card:hover .shot .phw{transform:scale(1.08) translateY(-10px)}
+.card .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(100%);transition:transform .9s}
+.card:hover .shot::after{transform:translateX(-100%)}
+.card small{color:var(--t);font:600 14px "Readex Pro"}
+.card h3{margin:4px 0 6px;transform:translateZ(30px)}
+.card p{color:var(--mut);font-size:15px;margin:0}
+.play .anim{animation-play-state:paused}
+.play:hover .anim{animation-play-state:running}
+.pbadge{position:absolute;top:12px;left:12px;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--hi);color:var(--on);display:grid;place-items:center;transition:transform .4s var(--e),opacity .3s}
+.play:hover .pbadge{transform:scale(0);opacity:0}
+/* zoom on scroll */
+.zm{position:relative;height:160vh}
+.zm-in{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.zm-sc{transform-origin:center;will-change:transform}
+.zm-cap{position:absolute;inset-inline:max(5vw,16px);bottom:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
+/* value expand */
+.xp{display:flex;gap:14px;height:460px;margin-top:34px}
+.xp>div{position:relative;flex:1;border-radius:28px;overflow:hidden;background:var(--surf);border:1px solid var(--line);padding:26px;transition:flex .7s var(--e),background .5s;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+.xp>div:hover,.xp>div:focus-within,.xp>div.op{flex:3.2;background:var(--s);color:#fff}
+.xp small.en{color:var(--hi);font-size:14px}.xp .hl{color:var(--t)}.xp>div.op .hl,.xp>div:hover .hl,.xp>div:focus-within .hl{color:var(--m)}
+.xp h3{font-size:clamp(20px,2vw,26px)}
+.xp .ds{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s var(--e),opacity .5s}
+.xp>div:hover .ds,.xp>div:focus-within .ds,.xp>div.op .ds{max-height:260px;opacity:1}
+.xp .vis{position:absolute;top:26px;inset-inline:26px;height:170px;display:grid;place-items:center;transition:transform .7s var(--e)}
+.xp>div:hover .vis{transform:scale(1.08)}
+.xp .ds p{color:inherit;opacity:.85}
+.xp>div:hover small,.xp>div.op small{color:var(--m)}
+/* index list with follower */
+.idx{border-top:1px solid var(--line);margin-top:30px}
+.idx a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:22px 6px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .5s var(--e),background .4s}
+.idx a:hover{padding-inline:26px;background:var(--surf)}
+.idx b{font:700 clamp(22px,3vw,36px) "Readex Pro"}
+.idx .en{color:var(--mut);font-size:15px}
+.idx svg{transition:transform .4s var(--e)}
+.idx a:hover svg{transform:translateX(-8px) rotate(-45deg)}
+#fp{position:fixed;top:0;left:0;z-index:70;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s var(--e)}
+#fp.on{opacity:1;transform:none}
+/* social */
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.toast{position:absolute;top:30px;inset-inline-start:0;display:flex;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);max-width:300px;font-size:14px;z-index:3}
+.toast.go{animation:nb 4s var(--e) forwards}
+@keyframes nb{0%{opacity:0;transform:translateY(-40px) scale(.8)}12%{opacity:1;transform:translateY(8px)}18%{transform:translateY(-4px)}24%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-20px)}}
+.toast .dl{display:block;font-size:12.5px;color:var(--mut)}
+.toast .bi{width:36px;height:36px;border-radius:50%;background:var(--hi);color:var(--on);display:grid;place-items:center;flex:none}
+.toast .bi .i{animation:ring 1.2s .4s}
+@keyframes ring{10%,30%{rotate:18deg}20%,40%{rotate:-18deg}50%{rotate:0deg}}
+.like{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--surf);border-radius:999px;padding:10px 20px 10px 16px;font:600 16px "Readex Pro";position:relative}
+.like .i{width:26px;height:26px;transition:transform .3s}
+.like.on .i{fill:var(--bad);stroke:var(--bad);animation:hp .5s cubic-bezier(.5,1.8,.4,1)}
+@keyframes hp{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.burst{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;animation:bs .7s ease-out forwards}
+@keyframes bs{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.note-w{font-size:14px;color:var(--mut);border-inline-start:3px solid var(--bad);padding-inline-start:12px;margin-top:20px}
+/* aesthetics */
+.ae{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.three{position:relative;aspect-ratio:1;border-radius:32px;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--s),var(--n))}
+.three canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.mi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.mi>div{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px;justify-items:start}
+.mi small{color:var(--mut)}
+.ld{min-width:150px}
+.ld.busy .lt{opacity:0}
+.ld .sp2{position:absolute;width:22px;height:22px;border:2.5px solid currentColor;border-top-color:transparent;border-radius:50%;opacity:0}
+.ld.busy .sp2{opacity:1;animation:spin .7s linear infinite}
+.ld.ok{background:var(--t);border-color:var(--t);color:#fff}
+.bell{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;position:relative;padding:0}
+.bell:hover .i,.bell.go .i{animation:ring 1s}
+.bell em{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--bad);color:#fff;font:700 11px/20px "Readex Pro";font-style:normal;transform:scale(0);transition:transform .4s cubic-bezier(.5,1.8,.4,1)}
+.bell.has em{transform:scale(1)}
+.quote{font:700 clamp(24px,3vw,36px)/1.4 "Readex Pro";border-inline-start:4px solid var(--t);padding-inline-start:20px;margin-top:40px}
+/* cta */
+.cta{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--n),var(--s),var(--t),var(--s),var(--n));background-size:400% 400%;animation:ga 14s ease 1;color:#fff;text-align:center}
+@keyframes ga{50%{background-position:100% 50%}}
+.cta h2{color:#fff}
+.cta .btn{--hi:#CFEAE0;--on:#131B2B}
+/* principle page */
+.ph-hero{padding-top:150px}
+.ph-hero .en{font-size:clamp(20px,2.4vw,28px);color:var(--t);font-weight:700;margin-bottom:10px}
+.cmp{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start;margin-top:40px}
+.rv{position:relative;width:280px;height:571px;margin-inline:auto;touch-action:pan-y}
+.rv .phw{position:absolute;inset:0}
+.rv .gd{clip-path:inset(0 0 0 var(--p,50%))}
+.rv .hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:var(--hi);pointer-events:none;z-index:3}
+.rv .hd::after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:var(--hi);color:var(--on);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.rv input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;z-index:4;cursor:ew-resize}
+.rv .lb{position:absolute;top:-34px;font:600 14px "Readex Pro";z-index:3}
+.rv .lb.b{left:0;color:var(--bad)}
+.rv .lb.g{right:0;color:light-dark(#2c6274,#86bccd)}
+.sw{display:flex;align-items:center;gap:14px;margin:6px 0 24px;flex-wrap:wrap}
+.sw button{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--surf);border-radius:999px;padding:6px 18px 6px 6px;border:1px solid var(--line);font:600 15px "Readex Pro"}
+.sw .mk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bad);color:#fff;transition:background .4s}
+.sw .mk.g{background:var(--t)}
+.sw .mk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.pts{display:grid;gap:12px}
+.pt{display:flex;gap:14px;padding:16px;border-radius:18px;background:var(--surf);border:1px solid var(--line)}
+.pt .ic{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t)}
+.pt.bd .ic{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.pt b{display:block;font-family:"Readex Pro"}
+.pt span{color:var(--mut);font-size:15px}
+.pt:hover .ic .i{animation:wig .5s}
+.pn{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:60px;padding-top:30px;border-top:1px solid var(--line)}
+.sk{border-radius:14px;background:linear-gradient(90deg,var(--surf) 25%,var(--line) 50%,var(--surf) 75%);background-size:300% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{from{background-position:100% 0}to{background-position:-200% 0}}
+/* lab */
+.game{margin-top:30px;background:var(--surf);border:1px solid var(--line);border-radius:32px;padding:clamp(18px,3vw,36px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;justify-items:center;margin-top:20px}
+.pick{border:2px solid var(--line);background:var(--bg);border-radius:28px;padding:14px 14px 10px;display:grid;justify-items:center;gap:8px;transition:transform .3s var(--e),border-color .3s}
+.pick:hover{transform:translateY(-6px);border-color:var(--t)}
+.pick.ok{border-color:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 30%,transparent)}
+.pick{position:relative}.pick.ok::after,.pick.no::after{position:absolute;top:10px;inset-inline-end:10px;font:700 13px "Readex Pro";padding:2px 10px;border-radius:999px;color:#fff}.pick.ok::after{content:"✓ الأقنع";background:#1d7a4c}.pick.no::after{content:"✗ اختيارك";background:#b8391f}
+.pick.no{border-color:var(--bad);animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(10px)}40%,80%{transform:translateX(-10px)}}
+.pick b{font:700 18px "Readex Pro"}
+.gbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--t);transition:width .6s var(--e)}
+.okl{width:180px;height:180px;margin:0 auto}
+/* contact */
+.form{max-width:640px;display:grid;gap:18px;margin-top:30px}
+.fld{position:relative}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:24px 18px 10px;outline:none;transition:border-color .3s,box-shadow .3s}
+.fld textarea{min-height:140px;resize:vertical}
+.fld label{position:absolute;top:17px;right:18px;color:var(--mut);pointer-events:none;transition:all .3s var(--e)}
+.fld input:focus,.fld textarea:focus{border-color:var(--t);box-shadow:0 0 0 4px color-mix(in srgb,var(--t) 25%,transparent)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:6px;font-size:12px;color:var(--t)}
+.fld.err input,.fld.err textarea{border-color:var(--bad)}
+.fld.err{animation:shake .45s}
+.fld .er{font-size:14px;color:var(--bad);min-height:18px;display:block;margin-top:4px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:16px;background:var(--surf);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+/* curtain */
+#cur{position:fixed;inset:0;z-index:85;pointer-events:none;visibility:hidden;overflow:hidden}
+#cur i{position:absolute;inset:0;transform:translateY(100%)}
+#cur i:nth-child(1){background:var(--t)}
+#cur i:nth-child(2){background:var(--n)}
+#cur b{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(34px,6vw,70px) "Readex Pro";color:var(--m);opacity:0}
+/* phone mocks (always light UI) */
+.phw{width:calc(250px*var(--z,1));height:calc(510px*var(--z,1));flex:none}
+.ph{width:250px;height:510px;transform:scale(var(--z,1));transform-origin:top right;border:7px solid #0d1524;border-radius:38px;background:#fff;color:#131B2B;overflow:hidden;font:11.5px/1.45 "IBM Plex Sans Arabic",sans-serif;display:flex;flex-direction:column;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);text-align:right}
+.ph .i{width:15px;height:15px}
+.sb{display:flex;justify-content:space-between;padding:8px 16px 2px;font:600 10px "Readex Pro";direction:ltr}
+.phh{display:flex;align-items:center;justify-content:center;position:relative;font:700 13px "Readex Pro";padding:6px 12px 8px}
+.phh .bk{position:absolute;left:12px;top:6px}
+.phb{flex:1;padding:4px 10px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.mr{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:#f4f7f8}
+.mr b{display:block;font-size:11px;font-weight:600}
+.mr small{display:block;color:#525e69;font-size:9.5px}
+.mr .tl{margin-inline-start:auto;color:#9aa6b1}
+.mr.hl{background:#e7f1f4;outline:1.5px solid #5B91A3}
+.mt{width:28px;height:16px;border-radius:9px;background:#d5dbe0;position:relative;flex:none;margin-inline-start:auto}
+.mt::after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s}
+.mt.on{background:#2F4A63}
+.mt.on::after{transform:translateX(-12px)}
+.mo2{width:18px;height:18px;border-radius:50%;background:#2F4A63;color:#fff;display:grid;place-items:center;flex:none}
+.mo2 .i{width:11px;height:11px;stroke-width:3}
+.mtd{width:18px;height:18px;border-radius:50%;border:2px solid #5B91A3;flex:none}
+.mb{border-radius:11px;background:#131B2B;color:#fff;text-align:center;padding:10px;font:600 11.5px "Readex Pro";display:flex;justify-content:center;align-items:center;gap:6px}
+.mb.dis{background:#e3e7eb;color:#99a3ad}
+.mb.tl2{background:#2F4A63}
+.mb.lt{background:#eef2f4;color:#131B2B}
+.mn{border-radius:11px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:10px}
+.mn b{display:block;font-size:10.5px}
+.mn.y{background:#fff3df;color:#8a5200}
+.mn.r{background:#fde9e6;color:#b23a2a}
+.mn.g{background:#e6f2ee;color:#1f5a4a}
+.mn.b{background:#e8eef9;color:#26406e}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{padding:3px 8px;border-radius:999px;background:#f0f3f5;font-size:9.5px}
+.chips span.a{background:#131B2B;color:#fff}
+.inp{border:1px solid #dde3e8;border-radius:9px;padding:7px 9px;color:#5f6b76;font-size:10px}
+.pg{height:7px;border-radius:4px;background:#e3e9ec;overflow:hidden}
+.pg i{display:block;height:100%;background:#2F4A63;border-radius:4px}
+.img{border-radius:12px;background:linear-gradient(135deg,#d9e7ec,#f3f6f7);display:grid;place-items:center;position:relative}
+.stars{color:#e0a000;font-size:10px}
+.mdot{width:7px;height:7px;border-radius:50%;background:#d23b2a;display:inline-block;animation:pulse2 1.5s infinite}
+@keyframes pulse2{50%{opacity:.3}}
+.stp2{display:flex;justify-content:space-between;direction:rtl;padding:2px 6px}
+.stp2 span{display:grid;justify-items:center;gap:2px;font-size:9px;color:#56626d}
+.stp2 em{font-style:normal;width:18px;height:18px;border-radius:50%;border:1.5px solid #c9d2d9;display:grid;place-items:center;font-size:9px}
+.stp2 .a em{background:#131B2B;color:#fff;border-color:#131B2B}
+.anim{animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(max-width:900px){.hero .wrap,.what,.hk,.sp,.ae,.fg-in,.cmp{grid-template-columns:minmax(0,1fr)}.hlot{width:min(80%,320px)}.fg-in{padding-top:80px;gap:14px;align-content:center}.chart{max-height:42svh;aspect-ratio:auto;height:42svh}.steps{min-height:250px}.xp{flex-direction:column;height:auto}.xp>div{min-height:110px}.xp .vis{display:none}.cnt{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:600px}}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.duo .phw{--z:.55!important}.mi{grid-template-columns:minmax(0,1fr)}.box{height:360px}.big{font-size:clamp(80px,26vw,120px)}.rv{transform:scale(.9);transform-origin:top center}}
+.nomo *,.nomo *::before,.nomo *::after{animation-duration:0s!important;transition-duration:0s!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js [data-r],html.js [data-st]>*{opacity:1!important;transform:none!important;clip-path:none!important}html.js [data-r=m] .wi{transform:none!important}.fg,.hs,.zm{height:auto}.fg-in,.hs-in,.zm-in{position:static;height:auto}.trk{overflow-x:auto;width:auto}.stp{position:static;opacity:1;transform:none}.star,.zone{opacity:1;transform:none}#grain{display:none}}
+.tgl::after{content:"";position:absolute;inset:-9px -4px}
+small:not(.ph small,.phw small,#pre small,.toast small){font-size:max(14px,.875em)}
+.note{font-size:14px!important}.logo{min-height:44px}@media(pointer:coarse){.nl{min-height:44px;line-height:28px}.ddm a{min-height:44px;align-items:center}#fm .sub a{padding:8px 0}}
+
+.flip{display:inline-flex;transform:scaleX(-1)}
+.eth{display:flex;gap:var(--sp-1);align-items:flex-start;margin-top:var(--sp-3);padding:var(--sp-2);border-radius:16px;border:1px dashed var(--line);color:var(--mut);font-size:15px;line-height:1.6}
+.eth svg{flex:none;width:20px;height:20px;color:light-dark(#9a6a00,#f2c96b)}
+#nav{padding-top:env(safe-area-inset-top)}
+footer .priv{display:block;color:var(--mut);font-size:14px;margin-top:var(--sp-1)}
+.ok-c{color:var(--ok)!important}
+.skip{position:fixed;top:10px;inset-inline-start:10px;z-index:200;background:var(--hi);color:var(--on);padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;transform:translateY(-200%);transition:transform .3s}.skip:focus{transform:none}
+.demo{display:inline-block;margin-top:10px;font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:4px 12px}
+</style>
+</head>
+<body class="hw">
+<a class="skip" href="#view" onclick="event.preventDefault();const v=document.getElementById('view');v.setAttribute('tabindex','-1');v.focus()">تخطَّ إلى المحتوى</a>
+<div id="pre" aria-hidden="true"><div><svg viewBox="0 0 80 100"><path d="M10 6 L10 82 L28 66 L42 94 L56 88 L42 60 L68 60 Z"/></svg><div class="pc"><span id="pcn">0</span>%</div><div class="pbar"><i id="pbi"></i></div><div class="spin"></div></div></div>
+<div id="pb"></div><div id="grain"></div><div id="cd"></div><div id="cr"></div><div id="fp"></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#home" data-scr><svg viewBox="0 0 80 100"><path d="M10 6 L10 82 L28 66 L42 94 L56 88 L42 60 L68 60 Z"/></svg><span id="lg">إقناع</span></a>
+  <a class="nl nav-l" href="#home" data-v="home"><span class="roll"><span data-t="الرئيسية">الرئيسية</span></span></a>
+  <div class="dd nav-l"><a class="nl" href="#p-hick" data-v="p"><span class="roll"><span data-t="المبادئ ▾">المبادئ ▾</span></span></a><div class="ddm" id="ddm"></div></div>
+  <a class="nl nav-l" href="#lab" data-v="lab"><span class="roll"><span data-t="النشاط">النشاط</span></span></a>
+  <a class="nl nav-l" href="#contact" data-v="contact"><span class="roll"><span data-t="تواصل">تواصل</span></span></a>
+  <button class="tgl" id="thm" aria-label="تبديل الوضع الليلي" aria-pressed="false"><i></i></button>
+  <button class="ham" id="ham" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
+<div id="fm" aria-hidden="true" inert></div>
+<main id="view"></main>
+<footer class="band" style="padding-block:40px"><div class="wrap"><b style="font:700 20px 'Readex Pro'">التصميم الإقناعي</b><span style="color:var(--mut);font-size:14px">مستوحى من عرض «التصميم الإقناعي». الواجهات أمثلة توضيحية.<span class="priv">الخصوصية: الموقع لا يجمع أي بيانات. إعداداتك (الثيم والحركة) تُحفظ في متصفحك فقط، ونموذج التواصل لا يرسل شيئاً.</span></span><a class="btn" href="#contact" style="min-height:44px">تواصل</a></div></footer>
+<div id="cur" aria-hidden="true"><i></i><i></i><b>التصميم الإقناعي</b></div>
+<script>
+{
+document.documentElement.classList.add("js");
+const $=id=>document.getElementById(id),Q=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,FINE=matchMedia("(pointer:fine)").matches,LOW=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const IC={alert:"M12 3l10 18H2zM12 10v5M12 18v.5",check:"M5 12l5 5L20 7",x:"M6 6l12 12M18 6L6 18",chev:"M15 6l-6 6 6 6",arrow:"M19 12H5M11 6l-6 6 6 6",star:"M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.3L12 17.5l-5.5 2.9 1-6.3L3 9.7l6.2-.9z",bolt:"M13 2L4 14h7l-1 8 9-12h-7z",target:"M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M13 11l7-7",gift:"M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7C10 3 6 4 7 7M12 7c2-4 6-3 5 0",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6",shield:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4",clock:"M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 7v5l3 2",fire:"M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z",bell:"M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4",cart:"M3 4h2l3 12h11l2-8H7M9 20h.01M18 20h.01",heart:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",list:"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5",box:"M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10",play:"M8 5l11 7-11 7z",lock:"M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4",card:"M3 6h18v12H3zM3 10h18",plus:"M12 5v14M5 12h14",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5",file:"M6 2h9l5 5v15H6zM14 2v6h6",chat:"M4 5h16v11H8l-4 4z",q:"M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 19h.01",minus:"M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 12h8",sad:"M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 16c2-2 6-2 8 0M9 10h.01M15 10h.01",filter:"M3 5h18l-7 8v6l-4 2v-8z",grid:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",chart:"M5 20V10M12 20V4M19 20v-7",truck:"M2 6h12v10H2zM14 10h4l3 3v3h-7M6 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01",tag:"M3 12V3h9l9 9-9 9zM8 8h.01",dl:"M12 4v11M7 10l5 5 5-5M5 20h14",brain:"M12 4a4 4 0 0 0-7 3 4 4 0 0 0 0 7 4 4 0 0 0 7 3V4zM12 4a4 4 0 0 1 7 3 4 4 0 0 1 0 7 4 4 0 0 1-7 3"};
+const I=(n,c="")=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+/* ---------- phone mock builders ---------- */
+const ph=(t,b,dark)=>`<div class="ph"${dark?' style="background:#1d232c;color:#fff"':""}><div class="sb"><span>9:41</span><span>▮▮▮</span></div><div class="phh"><span class="bk">${I("arrow")}</span>${t}</div><div class="phb">${b}</div></div>`;
+const row=(lead,t,s,tail="chev",cls="")=>`<div class="mr ${cls}">${lead}<div><b>${t}</b>${s?`<small>${s}</small>`:""}</div>${tail==="chev"?`<span class="tl">${I("chev")}</span>`:tail==="on"?'<span class="mt on"></span>':tail==="off"?'<span class="mt"></span>':tail||""}</div>`;
+const ok='<span class="mo2">'+I("check")+"</span>",td='<span class="mtd"></span>',ic=n=>`<span style="color:#5d6b78">${I(n)}</span>`;
+const food=(c)=>`<div class="img" style="height:52px;background:linear-gradient(135deg,${c},#f6efe6)"><svg viewBox="0 0 40 24" width="40"><ellipse cx="20" cy="16" rx="16" ry="6" fill="#8a4b20"/><ellipse cx="20" cy="10" rx="15" ry="7" fill="#e0a040"/><rect x="5" y="12" width="30" height="3" fill="#5a9a3a"/></svg></div>`;
+const head=`<svg viewBox="0 0 80 70" width="110"><path d="M14 44 C14 10 66 10 66 44" fill="none" stroke="#c9c3bb" stroke-width="7"/><rect x="6" y="38" width="16" height="26" rx="7" fill="#d8d2ca"/><rect x="58" y="38" width="16" height="26" rx="7" fill="#d8d2ca"/></svg>`;
+const shoe=`<div class="img" style="width:54px;height:44px;flex:none"><svg viewBox="0 0 40 20" width="38"><path d="M3 14 C3 8 10 6 15 4 L22 10 C28 11 36 11 37 15 L37 17 L3 17Z" fill="#fff" stroke="#c9d1d7"/></svg></div>`;
+const bag=`<div class="img" style="width:54px;height:44px;flex:none"><svg viewBox="0 0 30 30" width="26"><rect x="5" y="8" width="20" height="20" rx="5" fill="#1d232c"/><path d="M10 8a5 5 0 0 1 10 0" fill="none" stroke="#1d232c" stroke-width="2"/></svg></div>`;
+const man=(active)=>active?`<svg viewBox="0 0 120 110" width="130" class="anim"><circle cx="62" cy="18" r="11" fill="#8a5a3c"/><path d="M50 34 L74 34 L72 66 L52 66Z" fill="#1d232c"/><path d="M52 66 L36 96 M72 66 L88 92" stroke="#1d232c" stroke-width="9" stroke-linecap="round"/><path d="M50 40 L34 58 M74 40 L90 56" stroke="#8a5a3c" stroke-width="7" stroke-linecap="round"/><rect x="24" y="54" width="16" height="9" rx="3" fill="#333"/><rect x="84" y="52" width="16" height="9" rx="3" fill="#333"/></svg>`:`<svg viewBox="0 0 120 110" width="130"><rect x="20" y="70" width="80" height="8" rx="3" fill="#cfd5da"/><circle cx="60" cy="22" r="11" fill="#b9c0c6"/><path d="M48 38 L72 38 L70 70 L50 70Z" fill="#9aa3ab"/><path d="M50 70 L42 100 M70 70 L78 100" stroke="#7d868e" stroke-width="8" stroke-linecap="round"/></svg>`;
+const M={
+hick:[ph("الرياض، حي الحمراء",`<div class="inp">${I("search")} ابحث عن مطاعم أو أطباق…</div><div class="chips">${"الكل،برجر،بيتزا،شاورما،مشويات،سوشي،بحري،صحي،حلويات،قهوة،معجنات،إفطار،عشاء،وجبات سريعة،مزيد".split("،").map(c=>`<span>${c}</span>`).join("")}</div><div class="chips">${"الأقرب،الأعلى تقييماً،التوصيل السريع،السعر،نوع المطبخ،خيارات غذائية".split("،").map(c=>`<span>${c} ▾</span>`).join("")}</div><b style="font-size:11px">مطاعم قريبة منك</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${["#f3d9b5","#f0c9b0","#e8d3b8","#dfe8d0"].map((c,i)=>`<div>${food(c)}<small style="font-size:9px">${["برجر هاوس","بيتزا لوفرز","مذاق الشرق","سوشي بار"][i]} ★٤.${i+1}</small></div>`).join("")}</div>`),
+ ph("الرياض، حي الحمراء",`<div class="inp">${I("search")} ابحث عن مطاعم أو أطباق…</div><div class="chips"><span class="a">الأكثر طلباً</span><span>برجر</span><span>بيتزا</span><span>مشويات</span><span>صحي</span></div><div class="img" style="height:118px;background:linear-gradient(135deg,#3a2a1c,#7a4a26);color:#fff;place-items:end start;padding:10px;display:grid"><span style="position:absolute;top:8px;right:8px;background:#fff;color:#131B2B;border-radius:9px;padding:1px 7px;font-size:9px">اختيارنا لك</span><div><b style="font:700 15px 'Readex Pro'">برجر كلاسيك</b><br><small>★ ٤٫٦ (١٫٢ ألف)</small></div><span style="position:absolute;bottom:10px;left:10px;background:#fff;color:#131B2B;border-radius:12px;padding:3px 10px;font-weight:600">اطلب الآن</span></div><b style="font-size:11px">الأكثر طلباً في منطقتك</b>${[["برجر هاوس","#f3d9b5"],["بيتزا لوفرز","#f0c9b0"],["شاورما الخليج","#e8d3b8"]].map(([n,c])=>row(`<div style="width:44px">${food(c)}</div>`,n,"★ ٤٫٥ · ٢٥–٣٥ دقيقة",'<span class="mo2" style="margin-inline-start:auto">'+I("plus")+"</span>")).join("")}`)],
+goal:[ph("الملف الشخصي",`<div style="display:grid;justify-items:center;gap:4px;margin:6px 0"><div style="width:62px;height:62px;border-radius:50%;background:#e3e7eb;display:grid;place-items:center;color:#9aa6b1">${I("user")}</div><b style="font-size:13px">أكمل ملفك الشخصي</b><small style="color:#6b7785">أضف معلومات عنك ليستفيد منها الآخرون.</small></div>${[["user","المعلومات الشخصية"],["box","الخبرات العملية"],["chart","المهارات"],["star","التعليم"],["file","المشاريع"],["chat","اللغات"],["list","نبذة عنك"]].map(([i,t])=>row(ic(i),t,"")).join("")}<div class="mb dis" style="margin-top:auto">حفظ التغييرات</div>`),
+ ph("الملف الشخصي",`<div class="mr" style="display:block;padding:10px"><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font:700 20px 'Readex Pro'">٨٠٪</b><small>ممتاز! بقيت خطوتان فقط</small></div><span style="color:#2F4A63">${I("target")}</span></div><div class="pg" style="margin-top:6px"><i style="width:80%"></i></div></div>${row(ok,"المعلومات الشخصية","مكتملة","chev")}${row(ok,"التعليم","مكتمل")}${row(ok,"الخبرات العملية","مكتملة")}${row(td,"المهارات","أضف مهاراتك (٢ دقيقة)")}${row(td,"نبذة عنك","اكتب نبذة مختصرة (٢ دقيقة)")}${row(ok,"اللغات","مكتملة")}<div class="mb">إكمال الملف الشخصي ${I("chev")}</div><div class="mn g">${I("gift")}<span>بإكمال ملفك، تظهر في نتائج البحث وتزيد فرص تواصلك.</span></div>`)],
+default:[ph("إعدادات الإشعارات",`<div style="display:grid;justify-items:center;gap:3px;margin:4px 0"><span class="mo2" style="width:34px;height:34px;background:#e8eef9;color:#26406e">${I("bell")}</span><b style="font-size:12px">اختر الإشعارات التي ترغب في استلامها</b><small style="color:#6b7785">يمكنك تغيير ذلك لاحقاً.</small></div>${[["tag","العروض والخصومات"],["box","حالة الطلبات"],["star","محتوى مخصص"],["file","النشرة البريدية"],["chat","التحديثات المهمة"]].map(([i,t])=>row(ic(i),t,"","off")).join("")}<div class="mb" style="margin-top:auto">حفظ الإعدادات</div><small style="text-align:center;color:#26406e">تخطَّ هذا الآن</small>`),
+ ph("إعدادات الإشعارات",`<div style="display:grid;justify-items:center;gap:3px;margin:4px 0"><span class="mo2" style="width:34px;height:34px;background:#e8eef9;color:#26406e">${I("bell")}</span><b style="font-size:12px">ابقَ على اطلاع بكل ما يهمك</b><small style="color:#6b7785">اخترنا لك الأنسب، ويمكنك تعديلها لاحقاً.</small></div>${row(ic("tag"),'العروض والخصومات <span style="background:#e8eef9;color:#26406e;border-radius:6px;padding:0 5px;font-size:9px">موصى به</span>',"أحدث العروض على المنتجات","on","hl")}${row(ic("box"),"حالة الطلبات","تحديثات حول طلباتك","on")}${row(ic("star"),"محتوى مخصص","توصيات تناسب اهتماماتك","on")}${row(ic("file"),"النشرة البريدية","مقالات وأخبار جديدة","off")}${row(ic("chat"),"التحديثات المهمة","إشعارات حول حسابك وأمانك","on")}<div class="mn y">${I("gift")}<div><b>لا تفوّت العروض الخاصة!</b>خصومات حصرية للمشتركين.</div></div><div class="mb">حفظ الإعدادات</div>`)],
+facilitator:[ph("إتمام الطلب",`<div class="stp2">${["الحساب","الدفع","العنوان","المراجعة"].map((s,i)=>`<span class="${i?"":"a"}"><em>${ar(i+1)}</em>${s}</span>`).join("")}</div><b style="font-size:12px">إنشاء حساب جديد</b><small style="color:#6b7785">لإتمام الطلب، يجب عليك إنشاء حساب.</small>${["الاسم الكامل","البريد الإلكتروني","كلمة المرور","تأكيد كلمة المرور"].map(f=>`<div class="inp">${f}</div>`).join("")}<small>☐ أوافق على الشروط والأحكام</small><div class="mb">إنشاء حساب ومتابعة</div><small style="text-align:center;color:#9aa6b1">أو</small><div class="mb lt">التسجيل بواسطة Google</div><div class="mb lt">التسجيل بواسطة Apple</div>`),
+ ph("إتمام الطلب",`<div class="stp2">${["الدفع","العنوان","المراجعة"].map((s,i)=>`<span class="${i?"":"a"}"><em>${ar(i+1)}</em>${s}</span>`).join("")}</div>${row(shoe,"حذاء رياضي","أبيض · ٤٢ · ٢٩٩ ر.س","")}<b style="font-size:11.5px">طريقة الدفع</b>${row('<span class="mo2" style="background:#26406e"></span>',"Apple Pay","دفع سريع وآمن","","hl")}${row(td,"بطاقة مدى","دفع سريع وآمن","")}${row(td,"بطاقة ائتمان","Visa، Mastercard","")}${row(td,"الدفع عند الاستلام","متاح لبعض المناطق","")}<div class="mb">${I("lock")} ادفع ٢٩٩ ر.س</div><div style="display:flex;justify-content:space-around;color:#5d6b78;font-size:9px;text-align:center"><span>${I("shield")}<br>دفع آمن</span><span>${I("truck")}<br>شحن مجاني</span><span>${I("box")}<br>إرجاع سهل</span></div>`)],
+spark:[ph("التمارين",`<div class="chips" style="justify-content:space-between">${["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء"].map((d,i)=>`<span class="${i==2?"a":""}">${d}</span>`).join("")}</div><div style="display:grid;place-items:center;flex:1">${man(0)}</div><b style="text-align:center;font-size:13px">لا تنسَ تمرينك اليوم</b><small style="text-align:center;color:#6b7785">حافظ على نشاطك ولياقتك.</small><div class="mb">بدء التمرين</div>`),
+ ph('التمارين <span style="position:absolute;right:12px;top:4px;background:#b8391f;color:#fff;border-radius:9px;padding:0 7px;font-size:10px">٧ 🔥</span>',`<b style="text-align:center;font:700 16px 'Readex Pro'">بقي تمرين واحد فقط</b><small style="text-align:center;opacity:.8">لتحافظ على سلسلة ٧ أيام!</small><div style="display:flex;justify-content:space-between">${[1,1,1,1,1,1,0].map(v=>v?ok:td).join("")}</div><div style="display:grid;place-items:center;flex:1;position:relative;background:linear-gradient(#2b323c,#4a3b2c);border-radius:14px">${man(1)}<span style="position:absolute;top:8px;left:8px;background:#fff;color:#131B2B;border-radius:8px;padding:3px 7px;font-size:9px">أنت قريب جداً من هدفك الأسبوعي</span></div><div class="mb" style="background:#fff;color:#131B2B">${I("play")} ابدأ التمرين الآن</div><div class="mb" style="background:#2b323c">اختر تمريناً آخر</div><div style="display:flex;justify-content:space-around;font-size:9px;text-align:center"><span><b>٧</b><br>أيام متتالية</span><span><b>٣/٤</b><br>تمارين الأسبوع</span><span><b>🏆</b><br>على الطريق</span></div>`,1)],
+signal:[ph("مشروع تصميم التطبيق",`<div class="chips"><span class="a">نظرة عامة</span><span>الملفات</span><span>المناقشات</span><span>الأنشطة</span></div><div class="img" style="height:92px;display:grid;text-align:center;color:#6b7785"><div>${I("file")}<br><b style="color:#131B2B">مراجعة التصميم</b><br><small>تم رفع الملفات بانتظار ملاحظاتك.</small></div></div><b style="font-size:11px">الملفات المرفقة (٣)</b>${[["تصميم الصفحة الرئيسية.fig","٢٫٤ MB"],["دليل الهوية.pdf","١٫١ MB"],["ملاحظات الفريق.docx","٥٢٠ KB"]].map(([a,b])=>row(ic("file"),a,b,"⋯")).join("")}<b style="font-size:11px">التعليقات</b><small style="color:#6b7785">أحمد: يبدو جيداً بشكل عام، نحتاج بعض التعديلات البسيطة.</small><div class="inp" style="margin-top:auto">أضف تعليقاً…</div>`),
+ ph("مشروع تصميم التطبيق",`<div class="chips"><span class="a">نظرة عامة</span><span>الملفات</span><span>المناقشات</span><span>الأنشطة</span></div><div class="mn g">${ok}<div><b>تم رفع الملفات بنجاح</b>جاهزة للمراجعة من قبلك.</div></div><b style="font-size:11px">الملفات المرفقة (٣)</b>${[["تصميم الصفحة الرئيسية.fig","٢٫٤ MB"],["دليل الهوية.pdf","١٫١ MB"],["ملاحظات الفريق.docx","٥٢٠ KB"]].map(([a,b])=>row(ic("file"),a,b,'<span class="tl">'+I("dl")+"</span>")).join("")}<div class="mn b" style="display:grid;gap:6px;text-align:center;padding:12px"><b style="font-size:12px">أنت الآن جاهز للمراجعة</b><span>أضف ملاحظاتك على التصميم.</span><div class="mb tl2">مراجعة وإضافة الملاحظات</div></div><div class="mn" style="background:#f4f7f8">${I("clock")}<span>يفضّل إكمال المراجعة قبل نهاية الأسبوع لمواصلة العمل مع الفريق.</span></div>`)],
+value:[ph("اختر خطتك",`<small style="color:#6b7785;text-align:center">اشتراك بريميوم</small>${row(td,"شهري","٢٩ ر.س / شهر","")}${row(td,"سنوي","٢٩٩ ر.س / سنة","")}<div style="flex:1"></div><div class="mb">اشترك</div>`),
+ ph("اختر خطتك",`<small style="color:#6b7785;text-align:center">اشتراك بريميوم</small>${row(td,"شهري","٢٩ ر.س / شهر = ٣٤٨ ر.س سنوياً","")}${row(td,"٦ أشهر","١٩٩ ر.س","")}<div class="mr hl" style="display:block;padding:12px;background:#131B2B;color:#fff;outline:0"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">سنوي</b><span style="background:#CFEAE0;color:#131B2B;border-radius:7px;padding:0 6px;font-size:9px">الأفضل قيمة</span></div><div><s style="opacity:.6">٣٤٨</s> <b style="font:700 18px 'Readex Pro'">٢٩٩ ر.س</b></div><small style="color:#CFEAE0">أقل من ١ ر.س يومياً · وفّر ١٤٪</small></div><div class="mn g">${I("shield")}<span>إلغاء في أي وقت، واسترداد خلال ١٤ يوماً.</span></div><div style="flex:1"></div><div class="mb tl2">ابدأ السنوي الآن</div>`)],
+social:[ph("",`<div class="img" style="height:170px">${head}</div><b style="font-size:13px">سماعة رأس لاسلكية</b><small style="color:#6b7785">صوت نقي وراحة طوال اليوم</small><b style="font:700 15px 'Readex Pro'">٦٩٩ ر.س</b><div class="mb">${I("cart")} أضف إلى السلة</div><div style="display:flex;justify-content:space-around;color:#5d6b78;font-size:9px;text-align:center"><span>${I("truck")}<br>شحن مجاني</span><span>${I("lock")}<br>دفع آمن</span><span>${I("box")}<br>إرجاع ١٤ يوماً</span></div><small style="color:#6b7785">تفاصيل المنتج ▾</small>`),
+ ph("",`<div class="img" style="height:150px">${head}<span style="position:absolute;top:8px;right:8px;background:#b8391f;color:#fff;border-radius:9px;padding:1px 8px;font-size:9px">الأكثر مبيعاً</span><span style="position:absolute;top:8px;left:8px;color:#d23b2a">${I("heart")}</span></div><b style="font-size:13px">سماعة رأس لاسلكية</b><span class="stars">★★★★★ <span style="color:#6b7785">٤٫٨ (١٬٣٢٤ تقييم)</span></span><b style="font:700 15px 'Readex Pro'">٦٩٩ ر.س</b><div class="mn r"><span class="mdot"></span><span>يشاهد هذا المنتج الآن ١٧ شخصاً</span></div><small>${I("cart")} تم شراؤه أكثر من ١٬٢٠٠ مرة هذا الشهر</small><div class="mn y">${I("box")}<div><b>بقيت ٣ قطع فقط في المخزون</b>سارع بالطلب قبل نفاد الكمية</div></div><div class="mb">${I("cart")} أضف إلى السلة</div>`)],
+loss:[ph("سلة التسوق",`${row(shoe,"حذاء رياضي","المقاس ٤٢ · ٢٩٩ ر.س","")}${row(bag,"حقيبة ظهر","أسود · ١٩٩ ر.س","")}<b style="font-size:11px">كود الخصم</b><div style="display:flex;gap:6px"><div class="inp" style="flex:1">أدخل كود الخصم</div><div class="mb lt" style="padding:6px 10px">تطبيق</div></div><div style="margin-top:auto;display:grid;gap:3px"><div style="display:flex;justify-content:space-between"><span>المجموع الفرعي</span><span>٤٩٨ ر.س</span></div><div style="display:flex;justify-content:space-between"><span>الشحن</span><span>٢٩ ر.س</span></div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px"><span>الإجمالي</span><span>٥٢٧ ر.س</span></div></div><div class="mb">إتمام الشراء</div>`),
+ ph("سلة التسوق",`<div class="mn r">${I("clock")}<div><b>سينتهي هذا السعر خلال <span class="cdn" style="direction:ltr;unicode-bidi:isolate">10:00</span></b>المنتجات في سلتك غير محجوزة وقد ترتفع أسعارها.</div></div>${row(shoe,"حذاء رياضي","المقاس ٤٢ · ٢٩٩ ر.س","")}${row(bag,"حقيبة ظهر","أسود · ١٩٩ ر.س","")}<div class="mn y">${I("fire")}<div><b>متبقٍّ ٢ فقط في المخزون</b>هذا المنتج مطلوب بشدة حالياً</div></div><div class="mn g">${ok}<span>خصم ١٠٪ مطبّق بنجاح</span></div><div style="display:grid;gap:3px"><div style="display:flex;justify-content:space-between"><span>المجموع الفرعي</span><span><s style="color:#5f6b76">٥٢٧</s> <b style="color:#2F4A63">٤٧٤ ر.س</b></span></div><div style="display:flex;justify-content:space-between"><span>الشحن</span><span>٢٩ ر.س</span></div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px"><span>الإجمالي</span><span>٥٠٣ ر.س</span></div></div><div class="mb tl2">${I("lock")} إتمام الشراء الآن</div>`)],
+aesthetic:[ph("تسجيل",`<div style="font-family:Times,serif;display:grid;gap:8px;margin-top:10px"><b style="font-size:15px;text-align:left">Sign up</b><span>Name:</span><div class="inp" style="border-radius:0">&nbsp;</div><span>Email:</span><div class="inp" style="border-radius:0;width:80%">&nbsp;</div><span>Password:</span><div class="inp" style="border-radius:0">&nbsp;</div><div style="border:1px solid #888;background:#ddd;width:70px;text-align:center;padding:2px">Submit</div></div>`),
+ ph("حساب جديد",`<div style="display:grid;justify-items:center;gap:4px;margin:10px 0"><span class="mo2" style="width:46px;height:46px;background:linear-gradient(135deg,#5B91A3,#2F4A63)">${I("user")}</span><b style="font:700 15px 'Readex Pro'">أهلاً بك</b><small style="color:#6b7785">دقيقة واحدة وتكون جاهز</small></div>${["الاسم","البريد الإلكتروني","كلمة المرور"].map((f,i)=>`<div class="inp" style="border-radius:12px;padding:10px;${i==1?"border-color:#5B91A3;box-shadow:0 0 0 3px #e2eef2;color:#131B2B":""}">${i==1?'<small style="display:block;color:#5B91A3;font-size:8px">البريد الإلكتروني</small>sara@mail.com':f}</div>`).join("")}<div class="pg"><i style="width:66%;background:linear-gradient(90deg,#5B91A3,#2F4A63)"></i></div><small style="color:#6b7785">كلمة مرور قوية ✓</small><div class="mb" style="margin-top:auto;background:linear-gradient(90deg,#2F4A63,#5B91A3)">إنشاء الحساب ${I("arrow")}</div>`)]
+};
+/* ---------- principles ---------- */
+const P=[
+{id:"hick",en:"Hick's Law",t:"قانون هيك",d:"كلما زاد عدد الخيارات، زاد وقت اتخاذ القرار.",g:"تسهيل القرار",
+ bad:[["circle","عدد كبير من الخيارات","المستخدم قد يشعر بالتشتت."],["filter","فلاتر كثيرة ومعقدة","تزيد الجهد الإدراكي."],["grid","جميع العناصر متساوية","لا يوجد توجيه واضح."],["q","خطوة الاختيار غير واضحة","يصعب اتخاذ قرار سريع."]],
+ good:[["list","خيارات أقل وأكثر وضوحاً","تسهّل اتخاذ القرار."],["star","إبراز التوصيات المهمة","مثل «الأكثر طلباً»."],["target","تركيز بصري على خيار مميز","يوجّه انتباه المستخدم."],["bolt","خطوة فعل واضحة","زر طلب مباشر وواضح."]]},
+{id:"goal",en:"Goal Gradient",t:"تدرّج الهدف",d:"كلما اقترب المستخدم من الهدف، زادت رغبته في إكماله.",g:"الدافع",
+ bad:[["list","لا يوجد مؤشر تقدم","المستخدم لا يعرف كم تبقى له من العمل."],["sad","قد يبدو الأمر كبيراً","القائمة الطويلة قد تربك المستخدم وتقلل رغبته في البدء."],["minus","لا يوجد حافز واضح","لا يوجد سبب مقنع لإكمال الملف الآن."],["q","الجهد يبدو غير محدد","المستخدم لا يرى النهاية ولا يعرف متى يكتمل."]],
+ good:[["chart","مؤشر تقدم واضح","يوضح للمستخدم كم تبقى له بالضبط."],["target","يُظهر القرب من الهدف","عبارة مثل «بقيت خطوتان فقط» تزيد الدافعية."],["star","تقسيم واضح وسهل","يعرض الخطوات بشكل منظم مع حالة الإكمال."],["gift","حافز ملموس","يوضح فائدة إكمال الملف مثل الظهور في نتائج البحث."],["user","يقلل الجهد المدرك","تقدير الوقت لكل خطوة يجعل المهمة تبدو أسهل."]]},
+{id:"default",en:"Default Effect",t:"أثر الخيار الافتراضي",d:"الخيار الافتراضي يؤثر على القرار، لأن المستخدم يميل لاختيار الخيار الأسهل والأكثر تلقائية.",g:"تسهيل القرار",
+ bad:[["target","لا يوجد خيار محدد مسبقاً","يتطلب من المستخدم اتخاذ قرار من الصفر."],["list","مجهود إدراكي أكبر","على المستخدم قراءة كل الخيارات وتقييمها."],["q","احتمالية أقل للاشتراك","بسبب التردد أو الكسل في اتخاذ القرار."],["minus","لا يوضح الفائدة","الخيارات مطروحة دون سياق أو توجيه."]],
+ good:[["star","خيار افتراضي مقترح","يسهّل القرار ويوجّه المستخدم نحو الخيار الأكثر فائدة."],["bolt","يوضح الفائدة مباشرة","وجود سياق مثل «موصى به» وتركيز على القيمة."],["chart","زيادة احتمالية الاشتراك","لأن الخيار مناسب لمعظم المستخدمين ومفعّل مسبقاً."],["user","ما زال يعطي حرية الاختيار","المستخدم يمكنه تعديل الخيارات بسهولة."],["shield","يعزز الثقة","رسالة توضح الفائدة الحقيقية من تفعيل الإشعارات."]]},
+{id:"facilitator",en:"Facilitator",t:"المُيسِّر",d:"عندما يكون المستخدم مقتنعاً لكن التنفيذ معقد، يقل احتمال إكماله. دافع عالٍ + قدرة منخفضة = يحتاج مُيسِّراً.",g:"المحفّزات",
+ bad:[["file","إجبار على إنشاء حساب","يضيف خطوة غير ضرورية قبل إتمام الشراء."],["list","عدد كبير من الحقول","يتطلب إدخال الكثير من المعلومات."],["clock","عملية طويلة ومعقدة","أكثر من خطوة وإجراءات متعددة."],["q","زيادة الجهد الإدراكي","قد يفقد المستخدم حماسه ويترك السلة."]],
+ good:[["bolt","تسهيل التنفيذ","دفع سريع بخيارات معروفة مثل Apple Pay ومدى."],["user","لا حاجة لإنشاء حساب","إتمام الشراء مباشرة."],["list","عدد أقل من الخطوات","تقليل الاحتكاك وزيادة احتمالية الإتمام."],["shield","تعزيز الثقة","إظهار وسائل دفع آمنة وسياسة إرجاع واضحة."]]},
+{id:"spark",en:"Spark",t:"الشرارة",d:"أحياناً لا تكفي القدرة، يحتاج المستخدم إلى دافع يحرّكه. دافع منخفض + قدرة عالية = يحتاج شرارة.",g:"المحفّزات",
+ bad:[["q","رسالة عامة","لا تخلق دافعاً حقيقياً لدى المستخدم."],["sad","لا يوجد عنصر عاطفي","لا تحفّز أو تبرز فائدة مباشرة."],["target","لا يظهر التقدم أو الإنجاز","المستخدم لا يرى لماذا يجب أن يبدأ الآن."],["minus","لا يوجد سبب مقنع","الرسالة لا تميّز هذا التمرين عن أي يوم آخر."]],
+ good:[["fire","محفّز عاطفي واضح","يربط التمرين بالاستمرارية والإنجاز."],["chart","إظهار التقدم","يوضح للمستخدم أنه قريب من هدفه."],["target","سبب مقنع للفعل الآن","الحفاظ على السلسلة وتجنّب خسارتها."],["play","دعوة فعّالة وواضحة","زر بارز لبدء التمرين بأقل جهد ممكن."]]},
+{id:"signal",en:"Signal",t:"الإشارة",d:"عندما يكون المستخدم مستعداً، كل ما يحتاجه هو إشارة واضحة تدفعه للفعل. دافع عالٍ + قدرة عالية = يحتاج إشارة.",g:"المحفّزات",
+ bad:[["eye","الخطوة التالية غير واضحة","المستخدم قد لا يعرف ماذا يجب أن يفعل الآن."],["list","لا يوجد تركيز بصري","لا يوجد زر أو عنصر بارز يدل على المطلوب."],["q","جهد إدراكي أعلى","المستخدم يحتاج أن يفكر ويبحث عن الخطوة التالية."],["clock","احتمالية أقل لاتخاذ الفعل","رغم أن المستخدم جاهز، غياب الإشارة يقلل احتمالية التنفيذ."]],
+ good:[["target","إشارة واضحة للفعل","زر بارز ومباشر يوضح الخطوة التالية."],["bolt","تقليل الجهد الإدراكي","المستخدم يعرف مباشرة ماذا يجب أن يفعل."],["check","رسالة تدعم الجاهزية","تأكيد أن كل ما يحتاجه متوفر للبدء."],["users","سياق يساعد على القرار","تذكير بالموعد يضيف دافعاً بسيطاً للفعل."]]},
+{id:"value",en:"Perceived Value",t:"بناء القيمة المدركة",d:"نفس السعر قد يبدو غالياً أو صفقة رابحة، حسب طريقة العرض وما حوله.",g:"القيمة",
+ bad:[["list","خياران بلا سياق","لا يوجد ما يقارن به المستخدم."],["minus","أرقام مجرّدة","السعر وحده لا يوضح القيمة."],["grid","لا تمييز بصري","الخطتان بنفس الوزن."]],
+ good:[["tag","Framing: نفس الحقيقة، عرض مختلف","«أقل من ١ ر.س يومياً» بدل ٢٩٩ سنوياً."],["chart","Anchoring: أول قيمة تؤثر على البقية","سعر ٣٤٨ المشطوب يجعل ٢٩٩ تبدو صفقة."],["target","Decoy Effect: خيار وسيط","خطة ٦ أشهر تدفع المستخدم نحو السنوية."],["star","Contrast Effect","الخطة المميزة تبرز بلون مختلف عمّا حولها."]]},
+{id:"social",en:"Social Proof",t:"الدليل الاجتماعي",d:"عندما يكون المستخدم غير متأكد، ينظر إلى ما يفعله الآخرون، ومن يزكّي الخدمة، والإشارات التي تخفف المخاطرة. لكن إذا كانت مزيفة أو مبالغاً فيها، فهي تهدم الثقة بدل أن تبنيها.",g:"الثقة",
+ bad:[["users","لا يوجد دليل اجتماعي","لا تظهر تقييمات أو تجارب مستخدمين آخرين."],["box","لا توجد إشارة للندرة","المستخدم لا يعرف مدى توفر المنتج."],["minus","معلومات محدودة","تركيز فقط على السعر وزر الشراء."]],
+ good:[["star","تقييمات وتجارب المستخدمين","بناء الثقة من خلال آراء الآخرين."],["users","دليل اجتماعي مباشر","إظهار عدد من يشاهدون أو اشتروا المنتج."],["box","إحساس بالندرة","إظهار الكمية المحدودة يدفع لاتخاذ القرار أسرع."],["fire","إبراز القيمة","شارات مثل «الأكثر مبيعاً» تعزز جاذبية المنتج."]]},
+{id:"loss",en:"Loss Aversion",t:"الندرة والخوف من الخسارة",d:"الندرة: تزداد قيمة الشيء بندرته. الخوف من الخسارة: الخسارة تؤثر أكثر من المكسب. المستخدم لا يقرر «للفائدة فقط»، بل بسبب الخوف من الفقد وندرة الفرصة وضغط الوقت.",g:"الدافع",
+ bad:[["cart","رسالة عامة","تركّز على المكسب فقط بدون إثارة الدافع العاطفي."],["gift","لا يوجد إحساس بالوقت","لا يوجد عنصر استعجال أو انتهاء عرض."],["minus","معلومات محايدة","لا توضّح ما قد يفقده المستخدم."],["clock","قرار سهل التأجيل","لا يوجد سبب يدفع المستخدم لاتخاذ قرار الآن."]],
+ good:[["bolt","إبراز ما قد يُفقد","خسارة السعر أو المنتج في حال التأجيل."],["clock","إحساس بالوقت","عدّاد زمني واضح يخلق استعجالاً حقيقياً."],["fire","ندرة الكمية","إظهار عدد القطع المتبقية يزيد دافع الشراء."],["tag","تأكيد القيمة الحالية","إظهار الخصم المطبّق يعزز قرار الشراء الآن."],["shield","تقليل المخاطرة","إشارات الثقة مثل الدفع الآمن والإرجاع المجاني."]]},
+{id:"aesthetic",en:"Aesthetics",t:"الجمالية",d:"الناس تحكم على إحساسها بالجودة، مو على كون الخدمة شغّالة أو لا. اللمسات البسيطة ترسل رسالة: «هذا المنتج متقن، إذاً ربما هو موثوق». لكن الجمال لا يعوّض تجربة سيئة فعلاً.",g:"الثقة",
+ bad:[["grid","عناصر غير متناسقة","محاذاة وخطوط عشوائية."],["minus","لا ردّ فعل للتفاعل","المستخدم لا يعرف إن نجح الإدخال."],["sad","انطباع أول ضعيف","يقلل الثقة قبل التجربة."]],
+ good:[["star","Aesthetic-Usability Effect","المستخدمون يعتبرون الواجهات الجميلة أسهل استخداماً."],["brain","Halo Effect","صفة إيجابية واحدة قد تلوّن الإدراك لبقية الصفات."],["bolt","Microinteractions","ردّ فعل الأزرار، حالات سلسة، رسائل نجاح، حركات صغيرة."]]}
+];
+P.forEach(p=>p.circle=1);IC.circle="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z";
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const mock=(id,k,z=1)=>`<div class="phw" style="--z:${z}">${M[id][k]}</div>`;
+/* ---------- helpers ---------- */
+function split(t,cls=""){return t.split(" ").map((w,k)=>`<span class="w"><span class="wi ${cls}" style="--k:${k}">${w}</span></span>`).join(" ")}
+const CH="ابتثجحخدذرسشصضطظعغفقكلمنهويABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*";
+function scramble(el,txt,dur=900){if(RM){el.textContent=txt;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/dur),n=Math.floor(p*txt.length);el.textContent=txt.slice(0,n)+[...txt.slice(n)].map(c=>c===" "?" ":CH[Math.random()*CH.length|0]).join("");if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function typeIt(el,txt,sp=55){if(!el)return Promise.resolve();el.textContent=txt;el.style.minHeight=el.offsetHeight+"px";if(RM)return Promise.resolve();el.textContent="";return new Promise(r=>{let i=0;const s=()=>{el.textContent=txt.slice(0,++i);i<txt.length?setTimeout(s,sp+Math.random()*40):r()};s()})}
+function count(el){const n=+el.dataset.c;if(RM){el.textContent=ar(n);return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1500);el.textContent=ar(Math.round(n*(1-(1-p)**4)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function lerpPath(a,b,t){const A=a.match(/-?\d+\.?\d*/g).map(Number),B=b.match(/-?\d+\.?\d*/g).map(Number);let i=0;return a.replace(/-?\d+\.?\d*/g,()=>{const v=A[i]+(B[i]-A[i])*t;i++;return v.toFixed(2)})}
+function morph(el,from,to,ms=450){if(RM){el.setAttribute("d",to);return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms),e=p<.5?2*p*p:1-(-2*p+2)**2/2;el.setAttribute("d",lerpPath(from,to,e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const PX="M6 6 L18 18 M18 6 L6 18",PC="M5 12 L10 17 M10 17 L20 7";
+/* ---------- libs ---------- */
+const libs={};
+function lib(name,srcs){return libs[name]||(libs[name]=new Promise(res=>{const tryN=i=>{if(i>=srcs.length)return res(false);const s=document.createElement("script");s.src=srcs[i];s.onload=()=>res(true);s.onerror=()=>{s.remove();tryN(i+1)};document.head.append(s)};tryN(0)}))}
+const GS=()=>lib("gsap",["lib/gsap.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"]);
+const LT=()=>lib("lottie",["lib/lottie.min.js","https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"]);
+const TH=()=>lib("three",["lib/three.min.js","https://cdnjs.cloudflare.com/ajax/libs/three/r128/three.min.js"]);
+const JS={};const jget=n=>JS[n]||(JS[n]=fetch(n+".json").then(r=>r.json()).catch(()=>null));
+let anims=[],cleanups=[],scr=[],io=null;
+async function lottieIn(el,name,loop=true){const[ok,d]=await Promise.all([LT(),jget(name)]);if(!ok||!d||!el.isConnected||!window.lottie)return;const a=lottie.loadAnimation({container:el,renderer:"svg",loop,autoplay:!RM,animationData:d});if(RM)a.goToAndStop(loop?20:69,true);anims.push(a)}
+/* ---------- views ---------- */
+function home(){
+ const tick=P.map(p=>`<span><b class="en">${p.en}</b> ${p.t}</span>`).join("");
+ return `<section class="hero" id="hero"><canvas id="gl"></canvas><canvas id="pt"></canvas>
+  <div class="fl blob hx" data-dp="30" style="top:18%;left:8%"></div><div class="fl ring hx" data-dp="-45" style="top:68%;left:40%"></div><div class="fl sq hx" data-dp="60" style="top:24%;right:46%"></div><div class="fl ring hx" data-dp="20" style="top:80%;right:8%;width:40px;height:40px"></div>
+  <div class="wrap"><div>
+   <div class="tag hx"><span class="en" id="hl">Persuasive Design</span></div>
+   <h1 id="h1">${split("التصميم")} <span class="gt">${split("الإقناعي")}</span></h1>
+   <p class="typed hx" id="typed" aria-label="هل من الممكن للتصميم أن يقنع المستخدم؟"></p>
+   <div class="acts hx"><a class="btn pri mag" href="#what" data-scr>ابدأ الرحلة ${I("arrow")}</a><a class="btn" href="#lab">جرّب النشاط ${I("play","up")}</a></div>
+  </div><div class="hlot hx" data-dp="-20"><div data-lot="cursor"></div></div></div>
+  <div class="hint hx"><i></i>مرّر للأسفل</div></section>
+ <div class="mq" aria-hidden="true"><div class="mq-t">${tick}${tick}</div></div>
+ <section class="band" id="what"><div class="wrap what"><div class="big" data-r="r">يعني؟</div>
+  <div><h2 data-r="m">${split("الإقناع ليس خداعاً، بل:")}</h2><ul class="eqs" data-st>${[["bolt","إزالة التردد"],["brain","تقليل الحمل المعرفي"],["target","توضيح الخطوة القادمة"],["check","تسهيل اتخاذ القرار"]].map(([i,t],k)=>`<li style="--k:${k}">${I(i)}${t}</li>`).join("")}</ul></div></div>
+  <div class="wrap cnt">${[[P.length,"مبادئ إقناع"],[3,"أنواع محفّزات"],[P.length*2,"واجهة للمقارنة"],[6,"جولات في النشاط"]].map((c,i)=>`<div data-r style="--d:${i*.1}s"><b data-c="${c[0]}">٠</b><span>${c[1]}</span></div>`).join("")}</div></section>
+ <section class="fg" id="fg"><div class="fg-in">
+  <div class="chart" data-r="s"><svg viewBox="0 0 600 460" id="fsv"><path class="ax" d="M60 20 L60 410 L580 410"/><path class="ax" d="M50 34 L60 16 L70 34 M566 400 L584 410 L566 420"/>
+   <text x="20" y="220" transform="rotate(-90 20 220)" text-anchor="middle">الدافع</text><text x="320" y="446" text-anchor="middle">القدرة</text><text x="70" y="446">صعب</text><text x="570" y="446" text-anchor="end">سهل</text>
+   <path id="fcur" d="M90 40 C130 300 300 380 560 388"/>
+   <g class="zone" id="z1"><text x="350" y="210" style="fill:var(--t);font-weight:700">المحفّزات تنجح هنا</text></g><g class="zone" id="z2"><text x="110" y="340" style="fill:var(--bad);font-weight:700">وتفشل هنا</text></g>
+   ${[["Facilitator",170,70],["Signal",440,90],["Spark",470,320]].map(([n,x,y],k)=>`<g class="star" id="st${k}"><path transform="translate(${x-20} ${y-20}) scale(1.7)" d="${IC.star}"/><text x="${x+26}" y="${y+6}">${n}</text></g>`).join("")}
+  </svg></div>
+  <div><div class="steps" id="steps">
+   <div class="stp on"><div class="tag">نموذج فوغ للسلوك</div><h2>متى يقوم الإنسان بسلوك معيّن؟</h2><div class="formula" id="fx"><span>B</span><span>=</span><span>M</span><span>A</span><span>P</span></div><p class="lead en" style="font-size:16px">Behavior = Motivation + Ability + Prompt</p></div>
+   <div class="stp"><div class="tag">عتبة التفعيل</div><h2>كلما صعب الفعل، احتجت دافعاً أعلى</h2><p class="lead">فوق المنحنى تنجح المحفّزات، وتحته تفشل مهما كانت جميلة. وأنواع المحفّزات ثلاثة.</p></div>
+   <div class="stp"><div class="tag">دافع عالٍ + قدرة منخفضة</div><h2><span class="en">Facilitator</span> المُيسِّر</h2><p class="lead">المستخدم مقتنع لكن التنفيذ معقد. سهّل عليه: أقل خطوات، بلا تسجيل إجباري.</p><a class="btn" href="#p-facilitator">شاهد المقارنة ${I("arrow")}</a></div>
+   <div class="stp"><div class="tag">دافع منخفض + قدرة عالية</div><h2><span class="en">Spark</span> الشرارة</h2><p class="lead">الفعل سهل لكن ما فيه دافع. أشعله بعاطفة أو تقدّم أو سلسلة لا يبغى يخسرها.</p><a class="btn" href="#p-spark">شاهد المقارنة ${I("arrow")}</a></div>
+   <div class="stp"><div class="tag">دافع عالٍ + قدرة عالية</div><h2><span class="en">Signal</span> الإشارة</h2><p class="lead">المستخدم جاهز. كل اللي يحتاجه زر واضح يقول له: هذي خطوتك الجاية.</p><a class="btn" href="#p-signal">شاهد المقارنة ${I("arrow")}</a></div>
+  </div><div class="dots" id="fdots">${"<i></i>".repeat(5)}</div></div></div></section>
+ <section class="band" id="hick"><div class="wrap hk"><div>
+   <div class="tag"><span class="en">Hick's Law</span></div><h2 data-r="m">${split("كل خيار إضافي يبطّئ القرار")}</h2>
+   <p class="lead" data-r style="--d:.1s">أضف خيارات وشوف كيف يزيد وقت التفكير. زمن القرار يكبر مع لوغاريتم عدد الخيارات.</p>
+   <div class="meter" data-r style="--d:.2s"><svg viewBox="0 0 24 24" class="face"><circle cx="12" cy="12" r="11"/><circle class="ey" cx="8.5" cy="10" r="1.3"/><circle class="ey" cx="15.5" cy="10" r="1.3"/><path id="mouth" d="M7.5 15 Q12 19 16.5 15"/></svg>
+    <div class="rt" style="flex:1"><small>زمن القرار التقريبي</small><b><span id="rt">200</span> ms</b><div class="mbar"><i id="rtb"></i></div><small id="nopt">٠ خيارات</small></div></div>
+   <div class="acts"><button class="btn pri" id="addb">أضف خياراً ${I("plus","up")}</button><button class="btn" id="rstb">صفّر</button></div>
+   <p style="font-size:14px;color:var(--mut);margin-top:14px">الأرقام توضيحية: ٢٠٠ + ١٥٠ × log₂(ن+١) مللي ثانية.</p></div>
+  <div class="box" data-r="c" id="box"><canvas id="phy"></canvas></div></div></section>
+ <section class="hs" id="hs"><div class="hs-in"><div class="hs-head"><div class="tag">عشرة مبادئ</div><h2 style="margin:0">كل مبدأ، بواجهتين</h2><p class="lead" style="margin:0">مرّر لتتحرك أفقياً. مرّر على البطاقة لتشغيل المعاينة.</p></div>
+  <div class="trk" id="trk">${P.map(p=>`<a class="card tilt play" href="#p-${p.id}" data-cur="شاهد"><div class="shot"><span class="pbadge">${I("play")}</span><div class="anim">${mock(p.id,1,.62)}</div></div><small class="en">${p.en}</small><h3>${p.t}</h3><p>${p.d.split(".")[0]}.</p></a>`).join("")}</div></div></section>
+ <section class="zm" id="zm"><div class="zm-in"><div class="zm-sc" id="zsc">${mock("goal",1,1.1)}</div>
+  <div class="zm-cap"><div><div class="tag"><span class="en">Goal Gradient</span></div><h2 style="margin:0;max-width:12em">«بقيت خطوتان فقط» أقوى من «أكمل ملفك»</h2></div><a class="btn" href="#p-goal">المقارنة كاملة ${I("arrow")}</a></div></div></section>
+ <section class="band"><div class="wrap"><div class="tag"><span class="en">Perceived Value</span></div><h2 data-r="m">${split("بناء القيمة المدركة")}</h2><p class="lead" data-r>مرّر أو اضغط على أي لوحة لتتوسع.</p>
+  <div class="xp" id="xp">${[["Framing","نفس الحقيقة، عرض مختلف","«٩٠٪ نسبة نجاح» تقنع أكثر من «١٠٪ نسبة فشل» مع إنها نفس المعلومة.",`<div style="display:flex;gap:16px;font:700 34px 'Readex Pro'"><span class="hl">٩٠٪ ✓</span><span style="opacity:.5">١٠٪ ✗</span></div>`],["Anchoring","أول قيمة تؤثر على البقية","سعر مشطوب أعلى قبل السعر الحالي يجعل السعر يبدو صفقة.",`<div style="font:700 40px 'Readex Pro'"><s style="opacity:.7;font-size:26px">٣٤٨</s> ٢٩٩</div>`],["Decoy Effect","خيار وسيط يدفع نحو خيار آخر","خطة ٦ أشهر بـ١٩٩ تجعل السنوية بـ٢٩٩ تبدو القرار الذكي.",`<div style="display:flex;gap:10px;align-items:end;height:110px">${[40,70,100].map((h,i)=>`<i style="width:34px;height:${h}%;border-radius:8px;background:${i==2?"var(--t)":"var(--line)"}"></i>`).join("")}</div>`],["Contrast Effect","العنصر يظهر معناه مقارنة بما حوله","عنصر واحد بلون مختلف وسط عناصر متشابهة يسحب العين مباشرة.",`<div style="display:grid;grid-template-columns:repeat(5,22px);gap:10px">${Array.from({length:15},(_,i)=>`<i style="width:22px;height:22px;border-radius:50%;background:${i==7?"var(--t)":"var(--line)"};${i==7?"animation:pulse 1.6s infinite":""}"></i>`).join("")}</div>`]].map(([e,t,d,v],i)=>`<div tabindex="0" class="${i?"":"op"}" data-r="s" style="--d:${i*.1}s"><div class="vis">${v}</div><small class="en">${e}</small><h3>${t}</h3><div class="ds"><p>${d}</p></div></div>`).join("")}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="tag">الفهرس</div><h2 data-r="m">${split("كل المبادئ في مكان واحد")}</h2>
+  <div class="idx" data-st>${P.map((p,k)=>`<a href="#p-${p.id}" data-fp="${p.id}" style="--k:${k}"><b><span class="roll"><span data-t="${p.t}">${p.t}</span></span></b><span class="en">${p.en}</span>${I("arrow")}</a>`).join("")}</div></div></section>
+ <section class="band" style="background:var(--surf);border-block:1px solid var(--line)"><div class="wrap sp"><div>
+   <div class="tag"><span class="en">Social Proof</span></div><h2 data-r="m">${split("الناس تنظر لبعضها قبل ما تقرر")}</h2>
+   <p class="lead" data-r>عند عدم اليقين، في قرارات الشراء أو الخدمات الجديدة، يبحث المستخدم عن: ما يفعله الآخرون، ومن يزكّي الخدمة، وما يخفف المخاطرة.</p>
+   <div class="acts" data-r><button class="like" id="like" aria-pressed="false">${I("heart")} <span id="lkn">١٢٨</span></button><a class="btn" href="#p-social">المقارنة كاملة ${I("arrow")}</a></div>
+   <p class="note-w" data-r>لكن! إذا كانت الإشارات مزيفة أو مبالغاً فيها، فهي تهدم الثقة بدل أن تبنيها. الإشعارات هنا أمثلة توضيحية.</p></div>
+  <div class="stage" data-r="s"><div class="toast" id="toast" aria-label="إشعار توضيحي"><span class="bi">${I("bell")}</span><span><span id="tt"></span><small class="dl">مثال توضيحي، ليس بيانات حقيقية</small></span></div>${mock("social",1,1)}</div></div></section>
+ <section class="band"><div class="wrap ae"><div class="three" id="three" data-r="c" data-cur="حرّك"></div><div>
+   <div class="tag"><span class="en">Aesthetic-Usability · Halo</span></div><h2 data-r="m">${split("الجميل يبدو أسهل وأوثق")}</h2>
+   <p class="lead" data-r>المستخدمون يميلون لاعتبار الواجهات الجميلة أسهل استخداماً، وصفة إيجابية واحدة قد تلوّن الإدراك لبقية الصفات.</p>
+   <div class="mi" data-st>
+    <div style="--k:0"><small>ردّ فعل الزر</small><button class="btn pri ld" id="ldb"><span class="lt">احفظ</span><span class="sp2"></span></button></div>
+    <div style="--k:1"><small>إشعار</small><button class="bell" id="bell" aria-label="الإشعارات">${I("bell")}<em>٣</em></button></div>
+    <div style="--k:2"><small>حالة سلسة</small><button class="tgl" id="dtg" aria-pressed="true" aria-label="مثال مفتاح"><i></i></button></div>
+    <div style="--k:3"><small>رسالة نجاح</small><button class="btn" id="okb" style="min-height:44px">أرسل ${I("check","up")}</button></div>
+   </div>
+   <p class="quote" data-r>الجمال لا يعوّض تجربة سيئة فعلاً، وقد يخدعنا أحياناً.</p></div></div></section>
+ <section class="band cta"><div class="wrap" data-r="s"><h2>${split("جاهز تختبر عينك الإقناعية؟")}</h2><p style="font-size:19px;opacity:.85">ست جولات: نعرض لك واجهتين، وأنت تختار الأقنع.</p><div class="acts" style="justify-content:center;margin-top:24px"><a class="btn pri mag" href="#lab">ابدأ النشاط ${I("play","up")}</a></div></div></section>`;
+}
+const ETH={loss:"استخدم العدّاد فقط إذا كان العرض ينتهي فعلاً. العدّادات الوهمية نمط خادع (Fake Urgency).",social:"اعرض أرقاماً وتقييمات حقيقية فقط. الإثبات المزيّف يهدم الثقة.",default:"اجعل الخيار الافتراضي في مصلحة المستخدم، ولا تضع إضافات مدفوعة مختارة مسبقاً (Sneak into Basket).",value:"الأسعار المشطوبة لازم تكون أسعاراً حقيقية سابقة، وأظهر كل الرسوم قبل الدفع.",spark:"الدافع لا يعني الضغط. تجنّب صياغة تحرج المستخدم إذا رفض (Confirmshaming)."};
+function principle(id){
+ const p=byId[id],k=P.indexOf(p),pv=P[(k+P.length-1)%P.length],nx=P[(k+1)%P.length];
+ return `<section class="band ph-hero"><div class="wrap"><div id="pbody">
+  <div class="sk" style="height:24px;width:160px"></div><div class="sk" style="height:64px;width:min(520px,90%);margin-top:16px"></div><div class="sk" style="height:18px;width:min(640px,95%);margin-top:20px"></div><div class="sk" style="height:18px;width:min(500px,80%);margin-top:10px"></div>
+  <div class="cmp"><div class="sk" style="width:280px;height:571px;border-radius:38px;margin-inline:auto"></div><div style="display:grid;gap:12px;align-content:start">${'<div class="sk" style="height:76px"></div>'.repeat(5)}</div></div></div>
+  <template id="ptpl"><div class="tag">${p.g}</div><div class="en" id="pen">${p.en}</div><h1 style="font-size:clamp(40px,6.4vw,80px)" data-r="m">${split(p.t)}</h1><p class="lead" data-r style="--d:.2s;margin-top:18px">${p.d}</p>
+  <div class="cmp"><div data-r="s" style="--d:.3s"><div class="rv" id="rv" style="--p:50%"><span class="lb b">أقل إقناعاً</span><span class="lb g">أكثر إقناعاً</span>${mock(id,0,1.12)}<div class="phw gd" style="--z:1.12;position:absolute;inset:0">${M[id][1]}</div><span class="hd"></span><input type="range" dir="ltr" min="0" max="100" value="50" id="rvi" aria-label="قارن بين الواجهتين"></div></div>
+   <div><div class="sw"><button id="swb" aria-pressed="false"><span class="mk" id="mk"><svg viewBox="0 0 24 24"><path id="mkp" d="${PX}"/></svg></span><span id="swt">أقل إقناعاً</span></button><span style="color:var(--mut);font-size:14px">اسحب الفاصل على الجوال، أو بدّل من هنا</span></div>
+   <div class="pts" id="pts"></div>${ETH[id]?`<p class="eth">${I("alert")} ${ETH[id]}</p>`:""}</div></div>
+  <div class="pn"><a class="btn mag" href="#p-${pv.id}"><span class="flip">${I("arrow")}</span> ${pv.t}</a><a class="btn pri mag" href="#p-${nx.id}">التالي: ${nx.t} ${I("arrow")}</a></div></template>
+ </div></section>`;
+}
+function pts(id,g){const p=byId[id];$("pts").innerHTML=(g?p.good:p.bad).map(([i,t,s],k)=>`<div class="pt ${g?"":"bd"}" style="--k:${k}"><span class="ic">${I(i)}</span><div><b>${t}</b><span>${s}</span></div></div>`).join("");$("pts").setAttribute("data-st","");$("pts").classList.remove("in");requestAnimationFrame(()=>requestAnimationFrame(()=>$("pts").classList.add("in")))}
+function principleAfter(id){
+ setTimeout(()=>{const b=$("pbody");if(!b)return;b.innerHTML=$("ptpl").innerHTML;let g=false;
+  const rv=$("rv"),ri=$("rvi");const setP=v=>{rv.style.setProperty("--p",v+"%")};
+  ri.oninput=()=>{setP(ri.value);const ng=+ri.value<50;if(ng!==g){g=ng;sync()}};
+  const sync=()=>{$("swb").setAttribute("aria-pressed",g);$("swt").textContent=g?"أكثر إقناعاً":"أقل إقناعاً";$("mk").classList.toggle("g",g);morph($("mkp"),g?PX:PC,g?PC:PX);pts(id,g)};
+  $("swb").onclick=()=>{g=!g;const to=g?0:100,from=+ri.value,t0=performance.now();const f=t=>{const q=Math.min(1,(t-t0)/600),e=1-(1-q)**3,v=from+(to-from)*e;ri.value=v;setP(v);if(q<1)requestAnimationFrame(f)};RM?(ri.value=to,setP(to)):requestAnimationFrame(f);sync()};
+  pts(id,false);scramble($("pen"),byId[id].en);observe(b);initFx(b);cd()},RM?0:300);
+}
+function lab(){return `<section class="band ph-hero"><div class="wrap"><div class="tag">نشاط جماعي</div><h1 data-r="m" style="font-size:clamp(40px,6vw,76px)">${split("أي واجهة أقنع؟")}</h1><p class="lead" data-r>في كل جولة واجهتان لنفس الهدف. اختر الأكثر إقناعاً، وبعدها نشرح لك السبب.</p><div class="game" id="game" data-r="s"></div></div></section>`}
+let G=null;
+function gStart(){const s=[...P].sort(()=>Math.random()-.5).slice(0,6);G={r:s.map(p=>({p,flip:Math.random()<.5})),i:0,sc:0,done:false};gDraw()}
+function gDraw(){const z=$("game");if(!z)return;
+ if(!G){z.innerHTML=`<div style="text-align:center"><div class="okl" data-lot="cursor"></div><h2>${ar(6)} جولات سريعة</h2><p class="lead" style="margin-inline:auto">مناسبة للعب الجماعي: اعرض الشاشة وخلّ الكل يصوّت قبل ما تضغط.</p><button class="btn pri mag" id="gs">ابدأ ${I("play","up")}</button></div>`;$("gs").onclick=gStart;initFx(z);mountL(z);return}
+ if(G.i>=G.r.length){z.innerHTML=`<div style="text-align:center"><div class="okl" data-lot="ok" data-once></div><div style="font:700 clamp(54px,9vw,90px)/1 'Readex Pro';color:var(--hi)"><span data-c="${G.sc}" data-now>٠</span> من ${ar(6)}</div><p class="lead" style="margin:14px auto">${G.sc>=5?"عين مصمم محترف!":G.sc>=3?"بداية ممتازة، راجع المبادئ اللي فاتتك.":"تصفّح المبادئ وارجع جرّب مرة ثانية."}</p><button class="btn pri" id="gr">العب مرة ثانية</button></div>`;$("gr").onclick=gStart;mountL(z);count(z.querySelector("[data-now]"));initFx(z);return}
+ const R=G.r[G.i],a=R.flip?1:0;
+ z.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-family:'Readex Pro'">الجولة ${ar(G.i+1)} من ${ar(6)}</b><span style="color:var(--mut)">النتيجة: ${ar(G.sc)}</span></div><div class="gbar" style="margin-top:10px"><i style="width:${G.i/6*100}%"></i></div>
+  <div class="duo">${[a,1-a].map((v,j)=>`<button class="pick" data-v="${v}" aria-label="الواجهة ${j?"ب":"أ"}"><b>${j?"ب":"أ"}</b>${mock(R.p.id,v,.78)}</button>`).join("")}</div><div id="gfb" style="margin-top:20px;min-height:60px"></div>`;
+ Q(".pick",z).forEach(b=>b.onclick=e=>{if(R.ans!=null)return;R.ans=+b.dataset.v;const good=R.ans===1;if(good){G.sc++;burst(e.clientX,e.clientY)}b.classList.add(good?"ok":"no");Q(".pick",z).find(x=>x.dataset.v==="1").classList.add("ok");
+  $("gfb").innerHTML=`<p><b style="color:${good?"var(--ok)":"var(--bad)"}">${good?"✓ صح!":"✗ مو هذي."}</b> المبدأ: <b>${R.p.t}</b> <span class="en" style="color:var(--mut);font-size:inherit;font-weight:600;margin:0">(${R.p.en})</span>. ${R.p.good[0][1]}: ${R.p.good[0][2]}</p><button class="btn pri" id="gn">${G.i===5?"النتيجة":"الجولة التالية"} ${I("arrow")}</button>`;$("gn").onclick=()=>{G.i++;gDraw();$("game")?.querySelector(".pick")?.focus()};initFx($("gfb"));$("gfb").setAttribute("role","status");$("gn").focus({preventScroll:true})});
+ initFx(z);
+}
+function contact(){return `<section class="band ph-hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:50px"><div><div class="tag">تواصل</div><h1 data-r="m" style="font-size:clamp(40px,6vw,76px)">${split("خلّنا نتكلم تصميم")}</h1><p class="lead" data-r>عندك سؤال عن الإقناع أو تبغى تطبّقه على منتجك؟ اكتب لنا.</p>
+  <h2 data-r style="margin-top:40px;font-size:1.25rem">الإعدادات</h2><div style="display:grid;gap:10px;margin-top:12px" data-st><div class="set" style="--k:0"><span>الوضع الليلي</span><button class="tgl" id="thm2" aria-label="الوضع الليلي" aria-pressed="false"><i></i></button></div><div class="set" style="--k:1"><span>تقليل الحركة</span><button class="tgl" id="mot" aria-label="تقليل الحركة" aria-pressed="false"><i></i></button></div><div class="set" style="--k:2"><span>التمرير الناعم بعجلة الماوس</span><button class="tgl" id="smt" aria-label="التمرير الناعم بعجلة الماوس" aria-pressed="false"><i></i></button></div></div></div>
+ <div id="fw"><form class="form" id="cf" novalidate data-st>
+  <div class="fld" style="--k:0"><input id="f1" placeholder=" " autocomplete="name"><label for="f1">الاسم</label><span class="er"></span></div>
+  <div class="fld" style="--k:1"><input id="f2" type="email" placeholder=" " autocomplete="email"><label for="f2">البريد الإلكتروني</label><span class="er"></span></div>
+  <div class="fld" style="--k:2"><textarea id="f3" placeholder=" "></textarea><label for="f3">رسالتك</label><span class="er"></span></div>
+  <div style="--k:3"><button class="btn pri mag" type="submit">أرسل الرسالة ${I("arrow")}</button></div>
+  <small style="--k:4;color:var(--mut)">نموذج تجريبي: لا يرسل الرسالة لأي جهة.</small></form></div></div></section>`}
+function contactAfter(){
+ const f=$("cf");f.onsubmit=e=>{e.preventDefault();let bad=0;[["f1",v=>v.trim().length>1,"اكتب اسمك"],["f2",v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v),"البريد غير صحيح"],["f3",v=>v.trim().length>4,"الرسالة قصيرة جداً"]].forEach(([id,ok,msg])=>{const el=$(id),w=el.parentNode;w.classList.remove("err");void w.offsetWidth;if(!ok(el.value)){bad++;w.classList.add("err");w.querySelector(".er").textContent=msg}else w.querySelector(".er").textContent=""});
+  if(bad)return;$("fw").innerHTML=`<div style="text-align:center;padding-top:30px" role="status"><div class="okl" data-lot="ok" data-once></div><h2 class="ok-c" tabindex="-1" id="fokh">تمام!</h2><p class="lead" style="margin-inline:auto">هذا نموذج تجريبي، فالرسالة ما انرسلت لأي جهة. لكن هكذا تبدو رسالة النجاح.</p></div>`;mountL($("fw"))};
+ const t2=$("thm2");t2.setAttribute("aria-pressed",isDark());t2.onclick=toggleTheme;
+ const mo=$("mot");mo.setAttribute("aria-pressed",document.documentElement.classList.contains("nomo"));mo.onclick=()=>{const on=document.documentElement.classList.toggle("nomo");mo.setAttribute("aria-pressed",on);try{localStorage.setItem("pd-nomo",on?"1":"")}catch(e){}};
+ const sm2=$("smt");if(sm2){sm2.setAttribute("aria-pressed",!document.documentElement.classList.contains("nosm"));sm2.onclick=()=>{const off=document.documentElement.classList.toggle("nosm");sm2.setAttribute("aria-pressed",!off);try{localStorage.setItem("pd-sm",off?"":"1")}catch(e){}}}
+}
+/* ---------- effects ---------- */
+function observe(root=document){
+ Q("[data-r],[data-st],[data-c]:not([data-now])",root).forEach(el=>{if(el.dataset.r==="c"&&el.parentElement){el.parentElement._cr=el;io.observe(el.parentElement)}else io.observe(el)});
+}
+function initFx(root=document){
+ Q(".btn",root).forEach(b=>{if(b._fx)return;b._fx=1;b.addEventListener("pointerdown",e=>{const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,sp=document.createElement("span");sp.className="rp";sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(sp);setTimeout(()=>sp.remove(),700)})});
+ if(!FINE||RM)return;
+ Q(".mag",root).forEach(b=>{if(b._mg)return;b._mg=1;b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.35}px,${(e.clientY-r.top-r.height/2)*.45}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
+ Q(".tilt",root).forEach(c=>{if(c._tl)return;c._tl=1;c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(900px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*12}deg) translateY(-6px)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});c.addEventListener("pointerleave",()=>c.style.transform="")});
+}
+function mountL(root){Q("[data-lot]",root).forEach(el=>{if(el._l)return;el._l=1;lottieIn(el,el.dataset.lot,!el.hasAttribute("data-once"))})}
+function burst(x,y){for(let i=0;i<14;i++){const b=document.createElement("i"),a=Math.random()*6.28,d=40+Math.random()*60;b.className="burst";b.style.cssText=`position:fixed;left:${x}px;top:${y}px;background:${["#CFEAE0","#5B91A3","#ff8a7a"][i%3]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;z-index:99`;document.body.append(b);setTimeout(()=>b.remove(),700)}}
+function cd(){Q(".cdn").forEach(el=>{if(el._c)return;el._c=1;let s=600;const t=setInterval(()=>{if(!el.isConnected)return clearInterval(t);s=s>0?s-1:600;el.textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000)})}
+/* hero: shader + particles + parallax + intro */
+function shader(){
+ const c=$("gl");if(!c)return;const gl=c.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power"});if(!gl)return;
+ const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+ const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float lt;uniform float rk;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.;a*=.5;}return v;}
+ void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv;q.x*=r.x/r.y;vec2 mm=m;mm.x*=r.x/r.y;float d=distance(q,mm);
+ q+=normalize(q-mm+.0001)*sin(d*28.-t*5.)*.012*exp(-d*4.)*(1.+rk*3.);
+ float a=fb(q*1.6+vec2(t*.04,-t*.03));float b=fb(q*2.4+a*1.4-vec2(t*.02,0.));
+ vec3 c1=vec3(.075,.106,.169),c2=vec3(.184,.29,.388),c3=vec3(.357,.569,.639),c4=vec3(.812,.918,.878);
+ vec3 col=mix(c1,c2,smoothstep(.25,.75,a));col=mix(col,c3,smoothstep(.5,.95,b)*.65);
+ float band=pow(max(0.,1.-abs(uv.y-.62-.14*sin(q.x*2.2+t*.25+a*3.))*3.5),3.);col+=c4*band*.28;
+ col+=c4*exp(-d*7.)*.12;
+ vec3 L=mix(vec3(.95,.98,.97),c4,smoothstep(.2,.8,a));L=mix(L,c3,smoothstep(.55,.95,b)*.35);L+=c3*band*.2;
+ col=mix(col,L,lt);gl_FragColor=vec4(col,1.);}`;
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(pr,n),ur=U("r"),ut=U("t"),um=U("m"),ul=U("lt"),uk=U("rk");
+ let mx=.7,my=.6,tx=.7,ty=.6,rk=0,vis=true,raf;const t0=performance.now();
+ const sc=LOW?3:2;const rs=()=>{const dpr=Math.min(devicePixelRatio,1.5);c.width=Math.max(1,Math.round(c.clientWidth*dpr/sc));c.height=Math.max(1,Math.round(c.clientHeight*dpr/sc));gl.viewport(0,0,c.width,c.height)};rs();let lf=0;
+ const ro=new ResizeObserver(rs);ro.observe(c);
+ const mv=e=>{const r=c.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=1-(e.clientY-r.top)/r.height};addEventListener("pointermove",mv);
+ const dn=()=>{rk=1};c.parentNode.addEventListener("pointerdown",dn);
+ const ob=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()});ob.observe(c);
+ const loop=(now=performance.now())=>{cancelAnimationFrame(raf);if(!vis||!c.isConnected)return;if(now-lf<32){raf=requestAnimationFrame(loop);return}lf=now;mx+=(tx-mx)*.1;my+=(ty-my)*.05;rk*=.96;gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,RM?3:(performance.now()-t0)/1000);gl.uniform2f(um,mx,my);gl.uniform1f(ul,isDark()?0:1);gl.uniform1f(uk,rk);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!RM)raf=requestAnimationFrame(loop)};loop();
+ cleanups.push(()=>{cancelAnimationFrame(raf);ro.disconnect();ob.disconnect();removeEventListener("pointermove",mv)});
+}
+function particles(){
+ const c=$("pt");if(!c||RM)return;const x=c.getContext("2d");let W,H,raf,vis=true,mx=-999,my=-999;const N=(innerWidth<600?28:56)>>(LOW?1:0),ps=[];
+ const rs=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight};rs();const ro=new ResizeObserver(rs);ro.observe(c);
+ for(let i=0;i<N;i++)ps.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:Math.random()*2+1});
+ const mv=e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};addEventListener("pointermove",mv);
+ const ob=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()});ob.observe(c);
+ const loop=()=>{cancelAnimationFrame(raf);if(!vis||!c.isConnected)return;x.clearRect(0,0,W,H);const col=isDark()?"207,234,224":"47,74,99";
+  for(const p of ps){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dm=Math.hypot(p.x-mx,p.y-my);if(dm<140){p.x+=(p.x-mx)/dm*.6;p.y+=(p.y-my)/dm*.6}x.fillStyle=`rgba(${col},.7)`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=ps[i],b=ps[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110){x.strokeStyle=`rgba(${col},${(1-d/110)*.25})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  raf=requestAnimationFrame(loop)};loop();
+ cleanups.push(()=>{cancelAnimationFrame(raf);ro.disconnect();ob.disconnect();removeEventListener("pointermove",mv)});
+}
+function mouseParallax(){const h=$("hero");if(!h||!FINE||RM)return;const els=Q("[data-dp]",h);const mv=e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;els.forEach(el=>{const d=+el.dataset.dp;el.style.transform=`translate(${x*d}px,${y*d}px)`})};addEventListener("pointermove",mv);cleanups.push(()=>removeEventListener("pointermove",mv));
+ scr.push(()=>{const y=scrollY;if(y<innerHeight*1.2)Q(".fl",h).forEach((el,i)=>el.style.translate=`0 ${y*(.15+i*.08)}px`)})}
+let introDone=false;
+async function heroIntro(){
+ const h=$("hero");if(!h)return;document.body.classList.remove("hw");
+ scramble($("hl"),"Persuasive Design",1200);
+ const ok=!RM&&await Promise.race([GS(),new Promise(r=>setTimeout(()=>r(false),900))]);
+ if(ok&&window.gsap&&h.isConnected){const tl=gsap.timeline();tl.from("#h1 .wi",{yPercent:115,rotate:6,duration:.85,stagger:.1,ease:"power4.out"}).from("#hero .tag",{y:20,opacity:0,duration:.6},"<.2").from("#hero .hlot",{scale:.4,opacity:0,rotate:-20,duration:1.2,ease:"back.out(1.7)"},"<").from("#hero .acts>*",{y:40,opacity:0,stagger:.12,duration:.8,ease:"power3.out"},"-=.6").from("#hero .fl",{scale:0,opacity:0,stagger:.08,duration:.9,ease:"elastic.out(1,.5)"},"<").from("#hero .hint",{opacity:0,duration:.6})}
+ typeIt($("typed"),"هل من الممكن للتصميم أن يقنع المستخدم؟",RM?0:55).then(()=>$("typed")?.classList.add("done"));introDone=true;
+}
+/* fogg story */
+function fogg(){
+ const fg=$("fg");if(!fg)return;const cur=$("fcur"),L=cur.getTotalLength();cur.style.strokeDasharray=L;cur.style.strokeDashoffset=L;let last=-1;
+ const stps=Q(".stp",fg),dots=Q("#fdots i");
+ scr.push(()=>{const r=fg.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));
+  cur.style.strokeDashoffset=L*(1-Math.min(1,Math.max(0,(p-.12)/.22)));
+  const s=Math.min(4,Math.floor(p*5));$("z1").classList.toggle("on",p>.3);$("z2").classList.toggle("on",p>.3);
+  [0,1,2].forEach(k=>$("st"+k).classList.toggle("on",s>=k+2||(k===1&&s>=4)));$("st0").classList.toggle("on",s>=2);$("st2").classList.toggle("on",s>=3);$("st1").classList.toggle("on",s>=4);
+  if(s!==last){last=s;stps.forEach((e,i)=>e.classList.toggle("on",i===s));dots.forEach((d,i)=>d.classList.toggle("on",i<=s));if(s===0&&window.gsap&&!RM)gsap.fromTo("#fx span",{y:-80,opacity:0,rotate:-30},{y:0,opacity:1,rotate:0,stagger:.12,duration:.9,ease:"bounce.out"})}});
+}
+/* horizontal + zoom */
+function hscroll(){const hs=$("hs"),trk=$("trk");if(!hs||RM)return;scr.push(()=>{const r=hs.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight)));trk.style.transform=`translateX(${p*Math.max(0,trk.scrollWidth-innerWidth)}px)`})}
+function zoom(){const z=$("zm"),s=$("zsc");if(!z||RM)return;scr.push(()=>{const r=z.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height)));s.style.transform=`scale(${.55+p*.7}) rotate(${(1-p)*-8}deg)`;s.style.opacity=Math.min(1,p*2)})}
+/* hick physics */
+function physics(){
+ const cv=$("phy");if(!cv)return;const x=cv.getContext("2d");let W,H,raf,vis=false;const B=[];const names="برجر،بيتزا،سوشي،شاورما،مشويات،صحي،حلويات،قهوة،إفطار،بحري،معجنات،سلطات،عصائر،هندي،صيني،إيطالي،مكسيكي،لبناني،تركي،ياباني،كوري،نباتي،ساندوتش،فلافل".split("،");
+ const dpr=Math.min(devicePixelRatio,2);const rs=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};rs();const ro=new ResizeObserver(rs);ro.observe(cv);
+ const S=getComputedStyle(document.body);
+ const upd=()=>{const n=B.length,t=Math.round(200+150*Math.log2(n+1));$("rt").textContent=t;$("rtb").style.width=Math.min(100,(t-200)/(150*Math.log2(25))*100)+"%";$("nopt").textContent=ar(n)+(n===1?" خيار":" خيارات");const k=Math.min(1,n/12);$("mouth").setAttribute("d",lerpPath("M7.5 15 Q12 19 16.5 15","M7.5 17 Q12 13 16.5 17",k))};
+ const add=(px)=>{if(B.length>=24)return;const r=Math.max(24,Math.min(40,W/12));B.push({x:px??(r+Math.random()*(W-2*r)),y:-r,vx:(Math.random()-.5)*4,vy:0,r,l:names[B.length%names.length],c:B.length%3});upd();wake()};
+ $("addb").onclick=()=>add();$("rstb").onclick=()=>{B.length=0;upd();draw()};cv.onclick=e=>{const r=cv.getBoundingClientRect();add(e.clientX-r.left)};
+ const draw=()=>{x.clearRect(0,0,W,H);const cols=["#5B91A3","#2F4A63","#CFEAE0"],tc=["#fff","#fff","#131B2B"];for(const b of B){x.fillStyle=cols[b.c];x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fill();x.fillStyle=tc[b.c];x.font=`600 ${Math.round(b.r*.42)}px "IBM Plex Sans Arabic"`;x.textAlign="center";x.textBaseline="middle";x.fillText(b.l,b.x,b.y)}
+  if(!B.length){x.fillStyle=S.getPropertyValue("color");x.globalAlpha=.5;x.font='600 17px "IBM Plex Sans Arabic"';x.textAlign="center";x.fillText("اضغط هنا أو على «أضف خياراً»",W/2,H/2);x.globalAlpha=1}};
+ let moving=false;const step=()=>{cancelAnimationFrame(raf);if(!vis||!cv.isConnected)return;let e=0;
+  for(const b of B){b.vy+=.5;b.x+=b.vx;b.y+=b.vy;if(b.y+b.r>H){b.y=H-b.r;b.vy*=-.55;b.vx*=.92}if(b.x-b.r<0){b.x=b.r;b.vx*=-.6}if(b.x+b.r>W){b.x=W-b.r;b.vx*=-.6}}
+  for(let k=0;k<3;k++)for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,o=a.r+b.r-d;if(o>0){const nx=dx/d,ny=dy/d;a.x-=nx*o/2;a.y-=ny*o/2;b.x+=nx*o/2;b.y+=ny*o/2;const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const im=rv*.8;a.vx+=im*nx;a.vy+=im*ny;b.vx-=im*nx;b.vy-=im*ny}}}
+  for(const b of B)e+=Math.abs(b.vx)+Math.abs(b.vy);draw();if(e>B.length*.15+.01)raf=requestAnimationFrame(step);else moving=false};
+ const wake=()=>{if(!moving){moving=true;step()}};
+ const ob=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!B.length&&!RM)for(let i=0;i<3;i++)setTimeout(()=>add(),i*250);wake()}});ob.observe(cv);upd();draw();
+ cleanups.push(()=>{cancelAnimationFrame(raf);ro.disconnect();ob.disconnect()});
+}
+/* three.js */
+function three(){
+ const host=$("three");if(!host)return;let started=false;
+ const ob=new IntersectionObserver(async es=>{if(!es[0].isIntersecting||started)return;started=true;const ok=await TH();if(!ok||!window.THREE||!host.isConnected){host.innerHTML='<p style="padding:30px;color:#CFEAE0">تعذّر تحميل المشهد ثلاثي الأبعاد.</p>';return}
+  const T=THREE,sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.z=6;
+  const rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));host.append(rd.domElement);
+  const g=new T.Group();sc.add(g);
+  const k=new T.Mesh(new T.TorusKnotGeometry(1.1,.36,220,32),new T.MeshStandardMaterial({color:0x5B91A3,metalness:.55,roughness:.22}));g.add(k);
+  const s=new T.Mesh(new T.IcosahedronGeometry(2.3,1),new T.MeshBasicMaterial({color:0xCFEAE0,wireframe:true,transparent:true,opacity:.12}));g.add(s);
+  sc.add(new T.AmbientLight(0xffffff,.45));const d1=new T.DirectionalLight(0xCFEAE0,1.2);d1.position.set(3,4,5);sc.add(d1);const d2=new T.PointLight(0x5B91A3,2,20);d2.position.set(-4,-2,3);sc.add(d2);
+  let tx=0,ty=0,vis=true,raf;const rs=()=>{const w=host.clientWidth,h=host.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};rs();const ro=new ResizeObserver(rs);ro.observe(host);
+  host.addEventListener("pointermove",e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*1.6;ty=((e.clientY-r.top)/r.height-.5)*1.6});
+  const o2=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()});o2.observe(host);
+  const loop=()=>{cancelAnimationFrame(raf);if(!vis||!host.isConnected)return;const t=performance.now()/1000;k.rotation.x=t*.35+ty;k.rotation.y=t*.5+tx;s.rotation.y=-t*.1;g.position.y=Math.sin(t)*.12;rd.render(sc,cam);if(!RM)raf=requestAnimationFrame(loop)};loop();
+  cleanups.push(()=>{cancelAnimationFrame(raf);ro.disconnect();o2.disconnect();rd.dispose()})},{rootMargin:"200px"});
+ ob.observe(host);cleanups.push(()=>ob.disconnect());
+}
+/* micro demos on home */
+function micro(){
+ const lk=$("like");if(lk){let n=128;lk.onclick=e=>{const on=lk.getAttribute("aria-pressed")!=="true";lk.setAttribute("aria-pressed",on);lk.classList.toggle("on",on);n+=on?1:-1;$("lkn").textContent=ar(n);if(on)burst(e.clientX,e.clientY)}}
+ const ts=["سارة من الرياض أضافت هذا المنتج للسلة","٣ أشخاص اشتروا هذا المنتج في آخر ساعة","تقييم جديد: ★★★★★ «صوت ممتاز»","٤٫٨ من ٥ بناءً على ٢٬٣١٤ تقييماً"];let ti=0;const toast=$("toast");
+ if(toast){const sh=()=>{if(!toast.isConnected)return clearInterval(tm);if(ti>=ts.length)return clearInterval(tm);$("tt").textContent=ts[ti++];toast.classList.remove("go");void toast.offsetWidth;toast.classList.add("go")};const tm=setInterval(sh,4300);sh();cleanups.push(()=>clearInterval(tm))}
+ const ld=$("ldb");if(ld)ld.onclick=()=>{if(ld.classList.contains("busy"))return;ld.classList.remove("ok");ld.classList.add("busy");setTimeout(()=>{ld.classList.remove("busy");ld.classList.add("ok");ld.querySelector(".lt").textContent="تم الحفظ ✓";setTimeout(()=>{ld.classList.remove("ok");ld.querySelector(".lt").textContent="احفظ"},1800)},1200)};
+ const bl=$("bell");if(bl){bl.onclick=()=>{bl.classList.toggle("has");bl.classList.remove("go");void bl.offsetWidth;bl.classList.add("go")};setTimeout(()=>bl.classList.add("has","go"),1500)}
+ const dt=$("dtg");if(dt)dt.onclick=()=>dt.setAttribute("aria-pressed",dt.getAttribute("aria-pressed")!=="true");
+ const ob=$("okb");if(ob)ob.onclick=e=>{burst(e.clientX,e.clientY);ob.innerHTML="تم الإرسال "+I("check","up")};
+ const xp=$("xp");if(xp)Q(":scope>div",xp).forEach(d=>d.onclick=()=>{Q(":scope>div",xp).forEach(o=>o.classList.toggle("op",o===d))});
+}
+/* image-follow-cursor */
+function follow(){
+ const fp=$("fp");if(!FINE||RM)return;let tx=0,ty=0,x=0,y=0,on=false,raf;
+ Q("[data-fp]").forEach(a=>{a.addEventListener("pointerenter",()=>{fp.innerHTML=mock(a.dataset.fp,1,.5);fp.classList.add("on");on=true;loop()});a.addEventListener("pointerleave",()=>{fp.classList.remove("on");on=false})});
+ const mv=e=>{tx=e.clientX-140;ty=e.clientY-130};addEventListener("pointermove",mv);
+ const loop=()=>{cancelAnimationFrame(raf);x+=(tx-x)*.12;y+=(ty-y)*.12;fp.style.left=x+"px";fp.style.top=y+"px";if(on)raf=requestAnimationFrame(loop)};
+ cleanups.push(()=>{removeEventListener("pointermove",mv);fp.classList.remove("on")});
+}
+/* cursor */
+function cursor(){if(!FINE||RM)return;document.documentElement.classList.add("cc");const d=$("cd"),r=$("cr");let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
+ const de=document.documentElement;document.addEventListener("pointerleave",()=>de.classList.remove("cm"));addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;if(!de.classList.contains("cm")){rx=e.clientX;ry=e.clientY;de.classList.add("cm")}x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px)`;const t=e.target.closest?.("a,button,input,textarea,[data-cur],[tabindex]");const lab=t?.closest?.("[data-cur]");r.classList.toggle("v",!!lab);r.textContent=lab?lab.dataset.cur:"";r.classList.toggle("h",!!t&&!lab)});
+ addEventListener("pointerdown",()=>r.classList.add("d"));addEventListener("pointerup",()=>r.classList.remove("d"));
+ const f=()=>{rx+=(x-rx)*.16;ry+=(y-ry)*.16;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)};f()}
+/* smooth scroll */
+let sy=scrollY,ty2=scrollY,sm=false;
+function smooth(){if(!FINE||RM)return;addEventListener("wheel",e=>{if(e.ctrlKey||document.body.classList.contains("mo")||document.documentElement.classList.contains("nomo")||document.documentElement.classList.contains("nosm"))return;e.preventDefault();const max=document.documentElement.scrollHeight-innerHeight;ty2=Math.max(0,Math.min(max,ty2+e.deltaY*(e.deltaMode?40:1)));if(!sm){sm=true;requestAnimationFrame(st)}},{passive:false});
+ const st=()=>{sy+=(ty2-sy)*.1;if(Math.abs(ty2-sy)<.5){sy=ty2;sm=false}scrollTo(0,sy);if(sm)requestAnimationFrame(st)};
+ addEventListener("scroll",()=>{if(!sm){sy=ty2=scrollY}},{passive:true})}
+function goTo(y){if(RM||!FINE){scrollTo({top:y,behavior:RM?"auto":"smooth"});return}ty2=y;if(!sm){sm=true;sy=scrollY;const st=()=>{sy+=(ty2-sy)*.08;if(Math.abs(ty2-sy)<.5){sy=ty2;sm=false}scrollTo(0,sy);if(sm)requestAnimationFrame(st)};requestAnimationFrame(st)}}
+/* theme */
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
+function toggleTheme(){const d=!isDark();document.documentElement.dataset.theme=d?"dark":"light";try{localStorage.setItem("pd-theme",d?"dark":"light")}catch(e){}Q(".tgl#thm,#thm2").forEach(b=>b.setAttribute("aria-pressed",d))}
+try{const t=localStorage.getItem("pd-theme");if(t&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme=t;if(localStorage.getItem("pd-nomo"))document.documentElement.classList.add("nomo");if(localStorage.getItem("pd-sm")!=="1")document.documentElement.classList.add("nosm")}catch(e){}
+
+$("thm").setAttribute("aria-pressed",isDark());$("thm").onclick=toggleTheme;
+/* menus */
+$("ddm").innerHTML=P.map(p=>`<a href="#p-${p.id}"><span>${p.t}</span><small>${p.en}</small></a>`).join("");
+$("fm").innerHTML=[["#home","الرئيسية"],["#p-hick","المبادئ"],["#lab","النشاط"],["#contact","تواصل"]].map(([h,t],i)=>`<a href="${h}" style="--i:${i}">${t}</a>`).join("")+`<div class="sub">${P.map((p,i)=>`<a href="#p-${p.id}" style="--i:${i+4}">${p.t}</a>`).join("")}</div>`;
+const setMenu=o=>{document.body.classList.toggle("mo",o);$("ham").setAttribute("aria-expanded",o);$("fm").setAttribute("aria-hidden",!o);$("fm").inert=!o;if(o)setTimeout(()=>$("fm").querySelector("a")?.focus(),300);else if(document.activeElement&&$("fm").contains(document.activeElement))$("ham").focus()};
+$("ham").onclick=()=>setMenu(!document.body.classList.contains("mo"));$("fm").addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+$("lg").parentNode.addEventListener("pointerenter",()=>scramble($("lg"),"إقناع",600));
+/* scroll loop */
+let lastY=0,tick=false;
+function onScroll(){const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;$("pb").style.transform=`scaleX(${m>0?y/m:0})`;const nv=$("nav");nv.classList.toggle("sol",y>40);if(!document.body.classList.contains("mo"))nv.classList.toggle("hid",y>lastY+4&&y>200?true:y<lastY-4?false:nv.classList.contains("hid"));lastY=y;scr.forEach(f=>f())}
+addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;onScroll()})},{passive:true});addEventListener("resize",onScroll);
+/* router */
+function render(){
+ anims.forEach(a=>a.destroy());anims=[];cleanups.forEach(f=>f());cleanups=[];scr=[];io&&io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;if(t._cr){t._cr.classList.add("in");if(!t.dataset.r){io.unobserve(t);return}}t.classList.add("in");if(t.dataset.c&&!t.dataset.now)count(t);Q("[data-c]:not([data-now])",t).forEach(count);io.unobserve(t)}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
+ const h=location.hash.slice(1)||"home";let v=h;if(h.startsWith("p-")&&byId[h.slice(2)])v="p";else if(!["home","lab","contact"].includes(h))v="home";
+ const V=$("view");const firstR=!window.__rendered;window.__rendered=1;V.innerHTML=v==="home"?home():v==="p"?principle(h.slice(2)):v==="lab"?lab():contact();
+ document.title=v==="p"?byId[h.slice(2)].t+" · التصميم الإقناعي":"التصميم الإقناعي";
+ Q("nav .nl").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+ observe(V);initFx(document);mountL(V);if(!firstR){V.setAttribute("tabindex","-1");V.focus({preventScroll:true})}
+ if(v==="home"){shader();particles();mouseParallax();fogg();hscroll();zoom();physics();three();micro();follow();cd();if(introDone||!document.getElementById("pre"))heroIntro()}
+ if(v==="p")principleAfter(h.slice(2));
+ if(v==="lab"){G=null;gDraw()}
+ if(v==="contact")contactAfter();
+ sy=ty2=scrollY;onScroll();
+}
+let first=true,busy=false;
+async function go(){
+ if(first){first=false;render();return}
+ if(location.hash==="#what"){const t=$("what");if(t){goTo(t.getBoundingClientRect().top+scrollY);history.replaceState(null,"","#home");return}}
+ if(busy)return;busy=true;setMenu(false);
+ if(RM||document.documentElement.classList.contains("nomo")){render();scrollTo(0,0);busy=false;return}
+ const c=$("cur"),[a,b]=Q("i",c),lg=c.querySelector("b"),o={duration:340,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"},o2={...o,duration:260,easing:"cubic-bezier(.4,0,1,1)"};c.style.visibility="visible";
+ a.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],o);await b.animate([{transform:"translateY(100%)"},{transform:"translateY(0)"}],{...o,delay:60}).finished;
+ lg.animate([{opacity:0},{opacity:1}],{duration:200,fill:"forwards"});
+ render();scrollTo(0,0);sy=ty2=0;await new Promise(r=>setTimeout(r,120));
+ lg.animate([{opacity:1},{opacity:0}],{duration:150,fill:"forwards"});b.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],o2);await a.animate([{transform:"translateY(0)"},{transform:"translateY(-100%)"}],{...o2,delay:50}).finished;
+ c.style.visibility="hidden";busy=false;
+}
+addEventListener("hashchange",go);
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-scr]");if(a&&a.getAttribute("href")==="#what"){e.preventDefault();const t=$("what");if(t)goTo(t.getBoundingClientRect().top+scrollY-20)}});
+/* preloader with real progress */
+(async()=>{
+ const pre=$("pre");let shown=0,target=0;const parts={fonts:0,gsap:0,lottie:0,data:0,time:0};
+ const set=(k,v)=>{parts[k]=v;target=parts.fonts*25+parts.gsap*20+parts.lottie*20+parts.data*15+parts.time*20};
+ document.fonts?.ready.then(()=>set("fonts",1));GS().then(()=>set("gsap",1));LT().then(()=>set("lottie",1));jget("cursor").then(()=>set("data",1));let seen=false;try{seen=sessionStorage.getItem("pd-seen")==="1";sessionStorage.setItem("pd-seen","1")}catch(e){}
+ setTimeout(()=>set("time",1),RM?0:600);setTimeout(()=>{for(const k in parts)set(k,1)},seen?0:2000);
+ cursor();smooth();go();
+ await new Promise(res=>{const f=()=>{shown+=(target-shown)*.12+.2;if(shown>target)shown=target;$("pcn").textContent=Math.round(shown);$("pbi").style.width=shown+"%";shown>=99.5?res():requestAnimationFrame(f)};f()});
+ pre.classList.add("out");setTimeout(()=>pre.remove(),600);heroIntro();
+})();
+}
+</script>
+</body>
+</html>
