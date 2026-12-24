@@ -117,7 +117,11 @@
       if (!first) { const t = $('h1', el); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
       first = false;
     };
-    if (!first && document.startViewTransition && !PD.still()) document.startViewTransition(draw); else draw();
+    if (!first && document.startViewTransition && !PD.still()) {
+      // المتصفح قد يلغي الحركة (التبويب بالخلفية مثلاً)، والصفحة تتحدّث على أي حال
+      const vt = document.startViewTransition(draw);
+      vt.ready.catch(() => {}); vt.finished.catch(() => {});
+    } else draw();
   }
   addEventListener('hashchange', render);
   PD.go = render;
