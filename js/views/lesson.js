@@ -21,7 +21,8 @@
     }
     return `<figure class="res" id="res"><h2>${r.t}</h2>${g}<figcaption><p class="nt">${r.n}</p>${sources(l)}</figcaption></figure>`;
   }
-  const sources = (l) => `<p class="sr">المصدر: ${l.src.map(([t, u]) => `<a class="ref" href="${u}" target="_blank" rel="noopener" lang="en">${t}</a>`).join('، ')}</p>`;
+  // الفاصلة تبقى مع المصدر اللي قبلها، وما تنزل لحالها أول السطر
+  const sources = (l) => `<p class="sr">المصدر: ${l.src.map(([t, u], i) => `<span><a class="ref" href="${u}" target="_blank" rel="noopener" lang="en">${t}</a>${i < l.src.length - 1 ? '،' : ''}</span>`).join(' ')}</p>`;
 
   /* ---------- تجربة خط الفعل (درس فوغ) ---------- */
   const foggDemo = (l) => `<div class="res lab1"><h2>حرّك المؤشر، وشوف متى يصير السلوك</h2>${PD.plot.html()}

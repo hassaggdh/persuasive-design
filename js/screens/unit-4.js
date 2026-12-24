@@ -54,7 +54,7 @@
     phone(
       nav('ملفي', { back: '', end: 'gear-six' }) +
         `<div class="bd g14">
-          <div class="r g14" style="padding-top:4px"><span data-p="1">${ring(80, 88, 6, '#3a3fae', '#e3e5ee', '<span class="av" style="width:68px;height:68px;font-size:25px">ر</span>')}</span><div class="c g2 f1"><b class="t20">ريم الحربي</b><span class="t14 mu">مصممة واجهات · الرياض</span><b class="t14 ac">الملف 80%، باقي خطوتين</b></div></div>
+          <div class="r g14" style="padding-top:4px"><span data-p="1">${ring(80, 88, 6, '#3a3fae', '#e3e5ee', '<span class="av" style="width:68px;height:68px;font-size:25px">ر</span>')}</span><div class="c g2 f1"><b class="t20">ريم الحربي</b><span class="t14 mu">مصممة واجهات · الرياض</span><b class="t14 ac">الملف \u200e80%، باقي خطوتين</b></div></div>
           <div class="c g10" data-p="2">
             <div class="r g12" style="border:2px dashed #b4b8dc;border-radius:16px;padding:15px 14px"><span class="ck" style="width:40px;height:40px">${ic('plus.bold', 18)}</span><div class="f1"><b class="t16">نبذة عنك</b><div class="t13 mu">3 أسطر تكفي</div></div><span class="tg" data-p="3">دقيقتين</span></div>
             <div class="r g12" style="border:2px dashed #b4b8dc;border-radius:16px;padding:15px 14px"><span class="ck" style="width:40px;height:40px">${ic('plus.bold', 18)}</span><div class="f1"><b class="t16">نموذج من أعمالك</b><div class="t13 mu">رابط أو صورة وحدة</div></div><span class="tg">دقيقة</span></div>

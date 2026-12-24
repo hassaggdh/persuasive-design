@@ -28,6 +28,8 @@
 @keyframes grow{from{transform:scaleX(0)}}
 .res .nt{font-size:.98rem;line-height:1.8;color:var(--ink-2)}
 .res .sr{margin-top:var(--s3);font-size:.94rem;line-height:1.8}
+.res .sr span{white-space:nowrap}
+.res .sr .ref{white-space:normal}
 .lnk{color:var(--teal);text-underline-offset:4px}
 .jars{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);margin-bottom:var(--s4);text-align:center}
 .jars svg{width:min(100%,170px);height:auto;margin-inline:auto;display:block}

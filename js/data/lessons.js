@@ -498,6 +498,10 @@
     },
   ];
 
+  /* النسب والإشارات بنفس الترتيب في النص والرسم */
+  const fix = (v) => (typeof v === 'string' ? PD.ltr(v) : Array.isArray(v) ? v.map(fix) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fix(x)])) : v);
+  L.forEach((l) => Object.keys(l).forEach((k) => { if (k !== 'src') l[k] = fix(l[k]); }));
+
   L.forEach((x, i) => {
     x.n = i + 1;
     x.unit = PD.units.findIndex((u) => u.l.includes(x.id));

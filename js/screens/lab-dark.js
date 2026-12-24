@@ -50,7 +50,7 @@
     `<div class="rel" style="flex:1;overflow:hidden"><div style="position:absolute;inset:0">${img('vegan', 'height:100%;border-radius:0')}</div><div style="position:absolute;inset:0;background:rgba(10,14,20,.6)"></div>
       <div class="c g14 ct" style="position:absolute;inset:auto 18px 62px;background:#fff;border-radius:26px;padding:30px 22px 22px;align-items:center"><span style="position:absolute;top:14px;left:16px;color:#c9ced4">${ic('x', 16)}</span>
         <span style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fdece6;color:#d9441f">${ic('percent.bold', 42)}</span>
-        <b class="t26 dsp">خصم 15% على أول طلب</b><span class="t15 mu">اكتب جوالك ونرسل لك الكود.</span>
+        <b class="t26 dsp">خصم \u200e15% على أول طلب</b><span class="t15 mu">اكتب جوالك ونرسل لك الكود.</span>
         <div class="fld" style="align-self:stretch">05XXXXXXXX</div><div class="bt" style="align-self:stretch">أرسل الكود</div>
         <span class="t14" data-p="1" style="color:#8b929b;text-decoration:underline">لا شكراً، أحب أدفع السعر كامل</span></div></div>`,
     { app: 'zad', over: true, lite: true, label: 'نافذة خصم: زر الرفض مكتوب فيه أحب أدفع السعر كامل' });

@@ -50,7 +50,7 @@
   S['n-authority'] = phone(
     nav('', { end: 'shopping-bag' }) +
       `<div class="bd g14"><div class="k0" style="height:250px;background:linear-gradient(160deg,#fbeef2,#efd3dd);display:grid;place-items:center"><svg viewBox="0 0 120 200" height="226" aria-hidden="true"><rect x="44" y="6" width="32" height="34" rx="6" fill="#d8b7a0"/><rect x="50" y="38" width="20" height="14" fill="#c9a48c"/><rect x="26" y="50" width="68" height="142" rx="16" fill="#fff"/><rect x="26" y="50" width="68" height="142" rx="16" fill="#a8476a" opacity=".12"/><rect x="38" y="92" width="44" height="58" rx="4" fill="#a8476a"/><path d="M46 106h28M46 116h28M46 126h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
-        <div class="r sb"><b class="t20">سيروم النياسيناميد 10%</b><b class="t20">${sar(118)}</b></div>
+        <div class="r sb"><b class="t20">سيروم النياسيناميد \u200e10%</b><b class="t20">${sar(118)}</b></div>
         <div class="ka r g12 as" data-p="1">${ic('stethoscope', 26)}<div class="f1"><b class="t15">طوّرته د. لمى القحطاني</b><div class="t14 mu">استشارية جلدية، رئيسة قسم الأبحاث</div></div></div>
         <div class="ka r g12 as" data-p="2">${ic('flask', 26)}<div class="f1"><b class="t15">مختبر على 120 شخص، 8 أسابيع</b><div class="t14 mu">الدراسة كاملة منشورة في صفحة المنتج</div></div></div>
         <span class="t14 mu">يناسب البشرة المختلطة والدهنية.</span></div>
@@ -92,7 +92,7 @@
   S['n-social'] = phone(
     `<div class="rel" style="height:300px;flex:none">${img('workshop', 'height:100%;border-radius:0')}</div>
      <div class="bd g16" style="padding-top:18px"><div class="c g4"><span class="t14 ac b6">السبت 9 يناير، 5 م</span><b class="t22">ورشة كولاج للمبتدئين</b><span class="t14 mu">مساحة ورق، حي الملقا</span></div>
-       <div class="k c g12" data-p="1"><div class="r">${[['خ', '#2c4a7c'], ['ن', '#a8476a'], ['ف', '#0f6a50'], ['س', '#b5651d']].map(([l, c], k) => face(l, c, k)).join('')}<b class="t15" style="margin-inline-start:12px">+8</b></div><b class="t17" style="line-height:1.6">خالد ونوف و10 من أصدقائك مسجّلين</b></div>
+       <div class="k c g12" data-p="1"><div class="r">${[['خ', '#2c4a7c'], ['ن', '#a8476a'], ['ف', '#0f6a50'], ['س', '#b5651d']].map(([l, c], k) => face(l, c, k)).join('')}<b class="t15" style="margin-inline-start:12px">\u200e+8</b></div><b class="t17" style="line-height:1.6">خالد ونوف و10 من أصدقائك مسجّلين</b></div>
        <div class="r g10 as" data-p="2">${face('ن', '#a8476a', 0)}<div class="f1"><b class="t14">نوف العمري</b><div class="t15">«حضرت الورشة الأولى، وطلعت بلوحتين.»</div></div></div></div>
      <div class="fx"><div class="bt">انضم لهم بـ ${sar(85)}</div></div>`,
     { app: 'mqd', over: true, label: 'تطبيق فعاليات: 12 من أصدقائك مسجلين' });

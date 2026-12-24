@@ -48,6 +48,9 @@
   const phone = (inner, { app = '', label = 'شاشة تطبيق', over = false, lite = false } = {}) =>
     `<div class="dv" role="img" aria-label="${label}"><div class="dv-f"><div class="scr ${app}${over ? ' over' : ''}${lite ? ' lite' : ''}">${status()}${inner}<i class="hm"></i></div></div></div>`;
 
+  /* داخل النص العربي تنقلب % والإشارة للجهة الثانية من الرقم. علامة LRM قبله (ما تنشاف) تثبّتها: 45% و+14% */
+  PD.ltr = (s) => s.replace(/[±+−]\d[\d.,]*%?|\d[\d.,]*%/g, '\u200e$&');
+
   PD.kit = { ic, sar, img, nav, tabs, stars, keyboard, ring, phone };
   PD.screens = {}; // { 'goal': [قبل, بعد], ... } تتعبّى من js/screens
 })();

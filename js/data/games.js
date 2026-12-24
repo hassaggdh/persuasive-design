@@ -42,7 +42,7 @@
     { s: 'n-zeigarnik', a: 'zeigarnik', o: ['social', 'anchoring', 'contrast'], why: 'طلب بدأه ووقف في نصه، والتطبيق رجّعه لنفس السؤال.' },
     { s: 'n-social', a: 'social', o: ['default', 'loss', 'framing'], why: 'أصدقاء يعرفهم بالاسم مسجلين، ومعهم رأي صديقة جرّبت.' },
     { s: 'n-personal', a: 'personal', o: ['scarcity', 'goal', 'contrast'], why: 'الخطة مبنية على أكلها وأيام تمرينها، والشاشة تقول السبب.' },
-    { s: 'n-framing', a: 'framing', o: ['hick', 'commit', 'social'], why: '«97% خالي من الدسم» و«فيه 3% دسم» نفس المعلومة من زاويتين.' },
+    { s: 'n-framing', a: 'framing', o: ['hick', 'commit', 'social'], why: '«97% خالي من الدسم» و«فيه \u200e3% دسم» نفس المعلومة من زاويتين.' },
     { s: 'n-commit', a: 'commit', o: ['anchoring', 'default', 'authority'], why: 'هو كتب الهدف ووقّعه، واختار شخص يشوف التزامه.' },
   ];
 
