@@ -1,0 +1,95 @@
+/* =========================================================
+   base.css — الأساس: النصوص، الترويسة، القائمة، الأزرار، التذييل
+   ملاحظة عن العربي: ارتفاع السطر ما ينزل عن 1.4 في العناوين،
+   وما فيه overflow:hidden على أي عنوان، عشان ما تنقص الحروف النازلة والتشكيل.
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.9 var(--f-t);overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--f-d);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.35rem,1.55rem + 3.4vw,4.25rem);line-height:1.5}
+h2{font-size:clamp(1.6rem,1.25rem + 1.5vw,2.35rem);line-height:1.5}
+h3{font-size:1.25rem;line-height:1.6;font-weight:600}
+p{max-width:64ch;text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+b,strong{font-weight:600}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.sec{padding-block:var(--sec)}
+.lead{color:var(--ink-2);font-size:clamp(1.08rem,1rem + .45vw,1.28rem);line-height:1.9}
+.en{direction:ltr;unicode-bidi:isolate;font-family:var(--f-d);font-weight:500}
+.sm{font-size:.94rem;line-height:1.75;color:var(--ink-2)}
+.ic{display:block;flex:none;fill:currentColor}
+/* مرجع إنجليزي داخل سطر عربي: ينتقل كامل للسطر الجاي بدل ما ينكسر نصه بين جهتين */
+.ref{display:inline-block;max-width:100%;color:var(--teal);text-underline-offset:4px;direction:ltr;text-align:right}
+.skip{position:fixed;top:12px;inset-inline-start:12px;z-index:99;padding:10px 18px;border-radius:var(--r1);background:var(--brand);color:var(--on-brand);transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+/* ---------- الأزرار ---------- */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 26px;border-radius:15px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:1.02rem;line-height:1.6;text-decoration:none;text-align:center;transition:background .2s,border-color .2s,transform .12s}
+.b:hover{border-color:var(--teal)}
+.b:active{transform:scale(.975)}
+.b.p{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.b.p:hover{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0f1726)}
+.b.q{background:none;border-color:transparent;color:var(--teal);padding-inline:12px}
+.b.q:hover{text-decoration:underline;text-underline-offset:6px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* حرف M أو A أو P: يقول أي جزء من المعادلة ترفعه التقنية */
+.map{display:inline-flex;gap:5px;direction:ltr;vertical-align:middle}
+.map i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);font:700 14px/1 var(--f-d);color:var(--ink-2)}
+.map i.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+
+/* ---------- الترويسة ---------- */
+.hd{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:6px;min-height:72px}
+.logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto;min-height:48px;font:700 1.45rem/1.5 var(--f-d);text-decoration:none}
+.logo svg{width:24px;height:30px;fill:var(--teal)}
+.hd .n{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:4px 14px;border-radius:12px;font-weight:500;text-decoration:none}
+.hd .n:hover{background:var(--sunk)}
+.hd .n.on{font-weight:600;color:var(--teal)}
+.hd .n .ic{transition:transform .2s}
+.hd .n[aria-expanded=true] .ic{transform:rotate(180deg)}
+.prog{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:4px 14px 4px 12px;border-radius:12px;background:var(--sunk);font-weight:600;font-size:.95rem;text-decoration:none;margin-inline:8px}
+.prog svg{transform:rotate(-90deg)}
+.icb{display:grid;place-items:center;width:46px;height:46px;border-radius:12px}
+.icb:hover{background:var(--sunk)}
+.burger{display:none}
+
+.menu{position:fixed;inset:73px 0 auto;z-index:49;max-height:calc(100dvh - 73px);overflow:auto;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(13,20,34,.35);padding-block:var(--s6) var(--s7)}
+.menu[hidden]{display:none}
+.menu .cols{columns:4 230px;column-gap:var(--s6)}
+.menu section{break-inside:avoid;padding-bottom:var(--s5)}
+.menu h2{font-size:1rem;line-height:1.7;font-weight:600;color:var(--teal);margin-bottom:2px}
+.menu a{display:flex;align-items:center;gap:10px;min-height:42px;padding:4px 10px;margin-inline:-10px;border-radius:10px;text-decoration:none;font-weight:500}
+.menu a:hover{background:var(--sunk)}
+.menu a[aria-current]{color:var(--teal);font-weight:600}
+.menu a span:first-child{width:22px;color:var(--ink-2);font:500 .9rem/1 var(--f-d);text-align:center}
+.menu a .ic{margin-inline-start:auto;color:var(--good)}
+.menu .mob{display:none}
+
+/* ---------- التذييل ---------- */
+.ft{border-top:1px solid var(--line);padding-block:var(--s7);margin-top:auto}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s7);align-items:baseline;justify-content:space-between}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px var(--s5)}
+.ft nav a{min-height:44px;display:inline-flex;align-items:center}
+
+@media(max-width:900px){
+  .hd .wrap{min-height:64px}
+  .hd .n{display:none}
+  .burger{display:grid}
+  .prog{margin-inline:0}
+  .menu{inset:65px 0 0;max-height:none;padding-block:var(--s5) var(--s8)}
+  .menu .mob{display:flex;flex-direction:column;padding-bottom:var(--s4);margin-bottom:var(--s5);border-bottom:1px solid var(--line)}
+  .menu .mob a{font:600 1.2rem/1.6 var(--f-d);min-height:52px}
+}
+@media(max-width:400px){.prog b{display:none}}
+
+/* حركة: انتقال بسيط بين الصفحات، وتتوقف كلها مع «تقليل الحركة» */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}

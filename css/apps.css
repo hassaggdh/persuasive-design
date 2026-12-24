@@ -1,0 +1,22 @@
+/* =========================================================
+   apps.css — هوية كل تطبيق خيالي داخل الشاشات
+   غيّر المتغيرات هنا وتتغير كل شاشات التطبيق مرة وحدة.
+   ========================================================= */
+.zad{--ac:#d9441f;--act:#fdece6;--card:#f6f5f3;--ln:#eae7e2}            /* زوّادة: توصيل أكل */
+.raf{--ac:#0f6a50;--act:#e2f3ec;--card:#f3f5f4;--ln:#e3e8e6}            /* رفّ: متجر */
+.mtk{--ac:#0d5a7a;--act:#e1f0f6;--card:#f3f6f8;--ln:#e1e7eb;--r:18px}   /* متّكأ: إقامات */
+.wat{--bg:#0e1116;--card:#1a1f27;--tx:#f6f7f9;--mu:#a3adba;--ln:#2a313c;--ac:#ff7d1f;--act:#33210f;--on:#1a0d02}  /* وتيرة: رياضة */
+.lah{--ac:#5b3df0;--act:#ece8ff;--card:#f5f4fb;--ln:#e4e1f2;--r:18px}   /* لهجة: لغات */
+.mhn{--ac:#3a3fae;--act:#e9eafb;--card:#f4f5f9;--ln:#e3e5ee}            /* مهنتي: توظيف */
+.has{--ac:#16305c;--act:#e8edf6;--card:#f4f6f9;--ln:#e2e7ee;--gold:#b7811c} /* حصّالة: ادخار */
+.gth{--ac:#3f6f1f;--act:#ecf4e4;--card:#f5f7f2;--ln:#e3e8dc}            /* غيث: تبرعات */
+.msm{--bg:#160f1f;--card:#241a31;--tx:#f7f3fb;--mu:#b5a8c4;--ln:#35284a;--ac:#f6b73c;--act:#3b2b17;--on:#221500} /* مسمع: صوتيات */
+.rfq{--ac:#0a7f88;--act:#dff3f4;--card:#f2f7f7;--ln:#dfe9ea}            /* رِفق: عيادات */
+.mzj{--bg:#fbf8f4;--ac:#5a3825;--act:#f1e6dc;--card:#fff;--ln:#e9e0d6;--mu:#6f6157} /* مزاج: قهوة */
+.mqd{--ac:#b3215a;--act:#fbe6ee;--card:#f8f4f6;--ln:#eee3e8}            /* مقعد: فعاليات */
+.shb{--ac:#2460d8;--act:#e6eefd;--card:#f4f6fa;--ln:#e2e7f0}            /* سحابة: تخزين */
+.wrq{--bg:#fbfaf7;--ac:#1d1b18;--act:#efece4;--card:#f3f0e9;--ln:#e6e2d8;--mu:#6a655c} /* ورق: كتب */
+.nql{--ac:#111418;--act:#fff1c2;--on:#fff;--card:#f4f4f2;--ln:#e6e6e2;--yl:#ffc928} /* نقلة: مشاوير */
+.ndr{--ac:#a8476a;--act:#f9e9ef;--card:#f9f5f6;--ln:#efe4e8}            /* نضارة: عناية */
+.jnh{--ac:#0b4a94;--act:#e3edf9;--card:#f3f6fa;--ln:#e0e7f0}            /* جناح: طيران */
+.lock{--bg:#0b1428;--tx:#fff}

@@ -1,0 +1,118 @@
+/* الصفحة الرئيسية */
+.hero{padding-block:clamp(24px,6vh,64px) var(--sec)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,330px);gap:clamp(28px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(2.6rem,1.6rem + 4.2vw,4.9rem);line-height:1.36;margin-bottom:var(--s4)}
+.hero .lead{margin-bottom:var(--s6)}
+.hero .dv{--s:clamp(.6,calc(var(--vh,1) - .14),.74)}
+
+/* لوحة التقنيات: مفاتيح تغيّر الشاشة، والمؤشر يتحرك على رسم فوغ */
+.rig{display:flex;flex-direction:column;gap:var(--s4)}
+.rig h2{font-size:1.15rem;line-height:1.7;font-weight:600}
+.tgs{display:flex;flex-direction:column}
+.tg-row{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:6px 2px;border-bottom:1px solid var(--line);font-weight:500}
+.tg-row:last-child{border-bottom:0}
+.tg-row .k{position:relative;width:46px;height:28px;border-radius:14px;background:light-dark(#b9c9c5,#3a4b69);flex:none;transition:background .2s}
+.tg-row .k::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s var(--ease)}
+.tg-row[aria-checked=true] .k{background:var(--good)}
+.tg-row[aria-checked=true] .k::after{transform:translateX(-18px)}
+.tg-row small{margin-inline-start:auto;font-size:.88rem;color:var(--ink-2)}
+.tg-row.dk[aria-checked=true] .k{background:var(--bad)}
+.plot{width:100%;height:auto;display:block;direction:ltr;font-family:var(--f-t)}
+.plot .ax{stroke:var(--ink-2);stroke-width:1.6;fill:none}
+.plot .ln{stroke:var(--teal);stroke-width:3.5;fill:none;stroke-linecap:round}
+.plot .up{fill:var(--good-t)}
+.plot text{fill:var(--ink-2);font-size:14px}
+.plot .cu{transition:transform .7s var(--ease)}
+.plot .cu path{fill:var(--bad);stroke:var(--paper);stroke-width:3;transition:fill .3s}
+.plot .cu.ok path{fill:var(--good)}
+.plot .rp{fill:none;stroke:var(--good);stroke-width:2;opacity:0}
+.plot .cu.go .rp{animation:rp 1.9s ease-out infinite}
+@keyframes rp{0%{r:4px;opacity:.9}100%{r:26px;opacity:0}}
+.verdict{min-height:3.6em;font-weight:500;font-size:1rem;line-height:1.8}
+.verdict b{display:block}
+
+/* المعادلة */
+.eq{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:var(--s6) var(--s8);align-items:center;padding-bottom:var(--s7)}
+.eq h2{margin-bottom:var(--s3)}
+.eq dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:var(--s4)}
+.eq dl div{border-top:3px solid var(--brand);padding-top:var(--s3)}
+.eq dt{font:700 clamp(3rem,2rem + 4vw,5.2rem)/1.1 var(--f-d);direction:ltr;text-align:right;color:var(--teal)}
+.eq dd{margin:6px 0 0;line-height:1.7}
+.eq dd b{display:block;font-size:1.12rem}
+
+/* الوحدات والدروس: معلومات الوحدة عمود ثابت، والدروس تملأ باقي الصف دايماً */
+.unit{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:var(--s5) clamp(32px,4.5vw,64px);padding-block:var(--s7);border-top:1px solid var(--line)}
+.unit>header{position:sticky;top:104px;align-self:start;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.unit h3{font:700 1.9rem/1.5 var(--f-d)}
+.unit>header p{color:var(--ink-2);line-height:1.8}
+.tiles{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--s6) var(--s5)}
+.tile{display:block;text-decoration:none}
+.tile .pn{position:relative;height:286px;border-radius:22px;background:var(--tb,var(--sunk));overflow:hidden;display:flex;justify-content:center;padding-top:24px;margin-bottom:var(--s3)}
+.tile .dv{--s:.47;transition:transform .45s var(--ease)}
+.tiles.n4 .pn{height:250px}
+.tiles.n4 .dv{--s:.41}
+.tile .dv{margin-top:var(--sh,0)}
+.tile:hover .dv{transform:translateY(-10px)}
+.tile .no{font:600 1rem/1.7 var(--f-d);color:var(--ink-2);margin-inline-end:6px}
+.tile h4{font:600 1.18rem/1.65 var(--f-d)}
+.tile .en{font-size:.9rem;line-height:1.6;color:var(--ink-2);display:block;text-align:right}
+.tile .dn{position:absolute;top:12px;inset-inline-start:12px;z-index:3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--good);color:light-dark(#fff,#0f1726)}
+/* الوحدة اللي فيها درس واحد: بطاقة عريضة بشاشتين */
+.tile.wide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5) var(--s6);align-items:center;grid-template-rows:330px;padding-inline-start:clamp(22px,3vw,40px);border-radius:var(--r3);background:var(--tb);overflow:hidden}
+.tile.wide h4{font-size:1.7rem;line-height:1.55}
+.tile.wide p,.tile.wide .no,.tile.wide .en{color:light-dark(#33445a,#c4d4dd)}
+.tile.wide p{margin-top:var(--s3);line-height:1.85}
+.tile.wide .two-p{display:flex;gap:18px;align-self:start;height:330px;padding:30px 0 0 34px}
+.tile.wide .dv{--s:.47}
+.tile.wide .dv:first-child{margin-top:26px}
+
+/* النشاطات: شريط غامق ثابت في الوضعين */
+.play{background:var(--night);color:#edf5f2;--ink-2:#a9bdca;--line:#2b3b57;--teal:#8cc6d6;overflow:clip}
+.play .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s7) var(--s8);align-items:center}
+.play h2{margin-bottom:var(--s3)}
+.gm{display:flex;align-items:center;gap:var(--s4);padding:18px 4px;border-top:1px solid var(--line);text-decoration:none}
+.gm:last-child{border-bottom:1px solid var(--line)}
+.gm b{display:block;font:600 1.28rem/1.65 var(--f-d)}
+.gm span{color:var(--ink-2);line-height:1.7;display:block;font-size:.98rem}
+.gm em{font-style:normal;margin-inline-start:auto;text-align:center;white-space:nowrap;font-size:.94rem;color:var(--teal);flex:none}
+.gm:hover b,.gm:focus-visible b{color:#cfeae0;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.fan{position:relative;display:flex;justify-content:center;height:560px}
+.fan .dv{--s:.62;position:absolute;top:8px}
+.fan .dv:nth-child(1){transform:translateX(94px) rotate(5deg);z-index:1}
+.fan .dv:nth-child(2){transform:translateX(-94px) translateY(26px) rotate(-5deg);z-index:2}
+
+@media(max-width:1080px){
+  .hero .wrap{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .hero .tx{grid-column:1/-1}
+  .hero .rig{max-width:420px}
+}
+@media(max-width:1000px){
+  .unit{grid-template-columns:minmax(0,1fr)}
+  .unit>header{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}
+  .unit>header p{flex:1 1 100%}
+}
+@media(max-width:860px){
+  .eq{grid-template-columns:minmax(0,1fr)}
+  .play .wrap{grid-template-columns:minmax(0,1fr)}
+  .fan{height:470px;order:2}
+  .fan .dv{--s:.52}
+}
+@media(max-width:700px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .hero .tx,.hero .rig{justify-self:stretch;max-width:none}
+  .hero .dv{--s:.58}
+  .hero .b{flex:1 1 auto}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s4)}
+  .tile .pn,.tiles.n4 .pn{height:216px;border-radius:18px;padding-top:16px}
+  .tile .dv,.tiles.n4 .dv{--s:.36}
+  .tile h4{font-size:1.06rem}
+  /* عدد فردي: الأخير ياخذ العرض كامل بدل ما يترك فراغ */
+  .tiles:not(.n4) .tile:last-child:nth-child(odd){grid-column:1/-1}
+  .tiles:not(.n4) .tile:last-child:nth-child(odd) .dv{--s:.5}
+  .tile.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:24px 22px 0;grid-column:1/-1}
+  .tile.wide .two-p{padding:0;justify-content:center;height:210px}
+  .tile.wide .dv{--s:.36!important}
+  .eq dl{gap:var(--s3)}
+  .eq dd{font-size:.94rem}
+  .gm em{display:none}
+}

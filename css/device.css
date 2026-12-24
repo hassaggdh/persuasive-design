@@ -1,0 +1,151 @@
+/* =========================================================
+   device.css — إطار الآيفون + مكونات شاشات التطبيقات
+   كل شاشة مرسومة بمقاسها الحقيقي 390×844 ثم تُصغَّر بـ --s
+   عشان النِسب والخطوط تطلع مثل التطبيقات الفعلية.
+   ========================================================= */
+
+/* ---------- الإطار ---------- */
+.dv,.dv *,.dv *::before,.dv *::after{box-sizing:border-box}
+.dv{--s:.74;position:relative;flex:none;width:calc(412px*var(--s));height:calc(866px*var(--s));direction:rtl;user-select:none}
+.dv-f{position:absolute;top:0;right:0;width:412px;height:866px;padding:11px;border-radius:64px;background:#0b0f17;transform:scale(var(--s));transform-origin:100% 0;
+  box-shadow:inset 0 0 0 1.5px #566074,inset 0 0 0 4px #1a2130,0 2px 3px rgba(13,20,34,.18),0 34px 60px -30px rgba(13,20,34,.5)}
+.dv-f::before,.dv-f::after{content:"";position:absolute;width:3px;border-radius:2px;background:#2a3344}
+.dv-f::before{left:-2.5px;top:176px;height:62px;box-shadow:0 76px 0 #2a3344}
+.dv-f::after{right:-2.5px;top:210px;height:100px}
+
+.scr{--bg:#fff;--card:#f4f5f6;--tx:#14181f;--mu:#5d6672;--ln:#e4e7ea;--ac:#146c53;--act:#e3f2ec;--on:#fff;--r:16px;
+  position:relative;display:flex;flex-direction:column;width:390px;height:844px;border-radius:53px;overflow:hidden;background:var(--bg);color:var(--tx);
+  font:400 15px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:start;letter-spacing:0;isolation:isolate}
+.scr *{margin:0;min-width:0}
+.scr b,.scr strong{font-weight:600}
+.scr .ic{display:block;flex:none;fill:currentColor}
+.scr img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* شريط الحالة + مؤشر الرجوع للرئيسية */
+.scr .st{position:relative;z-index:5;flex:none;height:54px;padding:15px 30px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.scr .st b{font:600 17px/1.3 "IBM Plex Sans Arabic",sans-serif;padding-inline-start:8px}
+.scr .st span{display:flex;gap:6px;align-items:center;padding-top:4px;padding-inline-end:4px}
+.scr .st svg{display:block;fill:currentColor}
+.scr .st i{position:absolute;top:11px;left:50%;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000}
+.scr .hm{position:absolute;z-index:9;bottom:8px;left:50%;width:138px;height:5px;margin-left:-69px;border-radius:3px;background:currentColor;opacity:.92}
+.scr.over .st{position:absolute;top:0;right:0;left:0}
+.scr.lite .st{color:#fff}
+.scr.lite .st::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(rgba(6,10,18,.55),transparent)}
+
+/* ---------- شريط العنوان ---------- */
+.scr .nb{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:48px;padding:0 10px}
+.scr .nb>b{text-align:center;font-size:17px;font-weight:600;white-space:nowrap}
+.scr .nb>span{display:grid;place-items:center;height:44px;color:var(--nbc,var(--tx))}
+.scr .lt{flex:none;padding:4px 20px 10px;font:700 30px/1.35 "Readex Pro","IBM Plex Sans Arabic",sans-serif}
+
+/* ---------- المحتوى وأدوات التخطيط ---------- */
+.scr .bd{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:4px 20px 0;gap:14px}
+.scr .bd.f{padding-inline:0}
+.scr .r{display:flex;align-items:center;gap:10px}
+.scr .c{display:flex;flex-direction:column;gap:4px}
+.scr .sb{justify-content:space-between}
+.scr .cc{justify-content:center}
+.scr .as{align-items:flex-start}
+.scr .ae{align-items:flex-end}
+.scr .wr{flex-wrap:wrap}
+.scr .f1{flex:1}
+.scr .fn{flex:none}
+.scr .g0{gap:0}.scr .g2{gap:2px}.scr .g4{gap:4px}.scr .g6{gap:6px}.scr .g8{gap:8px}.scr .g12{gap:12px}.scr .g14{gap:14px}.scr .g16{gap:16px}.scr .g20{gap:20px}
+.scr .px{padding-inline:20px}
+.scr .mta{margin-top:auto}
+.scr .gr2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scr .gr3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.scr .rel{position:relative}
+.scr .ct{text-align:center}
+.scr .nw{white-space:nowrap}
+.scr .ov{overflow:hidden}
+
+/* نصوص */
+.scr .t11{font-size:11px;line-height:1.5}.scr .t12{font-size:12px;line-height:1.55}.scr .t13{font-size:13px;line-height:1.55}.scr .t14{font-size:14px;line-height:1.55}
+.scr .t16{font-size:16px;line-height:1.5}.scr .t17{font-size:17px;line-height:1.5}.scr .t18{font-size:18px;line-height:1.5}.scr .t20{font-size:20px;line-height:1.45}.scr .t22{font-size:22px;line-height:1.45}
+.scr .t26{font-size:26px;line-height:1.4}.scr .t32{font-size:32px;line-height:1.3}.scr .t44{font-size:44px;line-height:1.2}
+.scr .dsp{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:700}
+.scr .b5{font-weight:500}.scr .b6{font-weight:600}.scr .b7{font-weight:700}.scr .b4{font-weight:400}
+.scr .mu{color:var(--mu)}.scr .ac{color:var(--ac)}.scr .wh{color:#fff}.scr .ok{color:#157347}.scr .no{color:#c0392b}.scr .am{color:#8f5200}
+.scr s{text-decoration-thickness:1.5px}
+.sar{display:inline-flex;align-items:center;gap:.22em;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.sar svg{height:.78em;width:auto;fill:currentColor;flex:none}
+.scr .num{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- أسطح ---------- */
+.scr .k{background:var(--card);border-radius:var(--r);padding:14px}
+.scr .k0{border-radius:var(--r);overflow:hidden}
+.scr .kl{background:var(--bg);border:1px solid var(--ln);border-radius:var(--r);padding:14px}
+.scr .ka{background:var(--act);border-radius:var(--r);padding:14px}
+.scr .hr{height:1px;background:var(--ln);flex:none}
+.scr .hr.f1{flex:1}
+.scr .ph{overflow:hidden;border-radius:12px;background:var(--card);flex:none}
+.scr .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,20,.82),rgba(8,12,20,.12) 62%,rgba(8,12,20,0))}
+
+/* قائمة iOS */
+.scr .ls{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden}
+.scr .ls>*{display:flex;align-items:center;gap:12px;padding:12px 14px;position:relative}
+.scr .ls>*+*::before{content:"";position:absolute;top:0;inset-inline:14px 0;height:1px;background:var(--ln)}
+
+/* ---------- أزرار وعناصر تحكم ---------- */
+.scr .bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:15px;background:var(--ac);color:var(--on);font-weight:600;font-size:16px;line-height:1.4;white-space:nowrap;flex:none}
+.scr .bt.d{background:#111418;color:#fff}
+.scr .bt.w{background:#fff;color:#111418}
+.scr .bt.t{background:var(--act);color:var(--ac)}
+.scr .bt.o{background:none;border:1.5px solid var(--ln);color:var(--tx)}
+.scr .bt.x{background:var(--ln);color:var(--mu)}
+.scr .bt.l{background:none;color:var(--ac);min-height:36px}
+.scr .bt.s{min-height:38px;padding:0 14px;font-size:14px;border-radius:12px}
+.scr .ch{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:17px;background:var(--card);font-size:13.5px;font-weight:500;white-space:nowrap;flex:none}
+.scr .ch.on{background:var(--ac);color:var(--on)}
+.scr .ch.o{background:none;border:1px solid var(--ln)}
+.scr .tg{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:1px 9px;border-radius:8px;background:var(--act);color:var(--ac);font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.scr .fld{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;border-radius:13px;border:1.5px solid var(--ln);background:var(--bg);color:var(--mu);font-size:15px}
+.scr .fld.on{border-color:var(--ac);color:var(--tx);box-shadow:0 0 0 3px var(--act)}
+.scr .fld.g{background:var(--card);border-color:transparent}
+.scr .sw{position:relative;width:50px;height:30px;border-radius:15px;background:#d3d8dd;flex:none}
+.scr .sw::after{content:"";position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .25s}
+.scr .sw.on{background:var(--ac)}.scr .sw.on::after{transform:translateX(-20px)}
+.scr .rb{width:22px;height:22px;border-radius:50%;border:2px solid #b9c1c9;flex:none}
+.scr .rb.on{border:7px solid var(--ac)}
+.scr .cb{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:2px solid #b9c1c9;color:#fff;flex:none}
+.scr .cb.on{background:var(--ac);border-color:var(--ac)}
+.scr .ck{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--on);flex:none}
+.scr .ck.e{background:none;border:2px dashed #b3bcc5}
+.scr .pb{height:8px;border-radius:4px;background:var(--ln);overflow:hidden}
+.scr .pb i{display:block;height:100%;border-radius:4px;background:var(--ac)}
+.scr .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--act);color:var(--ac);font-weight:600;flex:none}
+.scr .sg{display:flex;padding:3px;border-radius:11px;background:var(--card)}
+.scr .sg span{flex:1;height:32px;display:grid;place-items:center;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--mu)}
+.scr .sg .on{background:var(--bg);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.scr .strs{display:inline-flex;gap:1px;color:#e39a12;direction:ltr}
+
+/* ---------- أسفل الشاشة ---------- */
+.scr .tb{flex:none;display:flex;height:84px;padding:9px 8px 0;border-top:1px solid var(--ln);background:var(--bg);color:var(--mu)}
+.scr .tb span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;line-height:1.5}
+.scr .tb .on{color:var(--ac)}
+.scr .fx{flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 20px 30px;background:var(--bg);border-top:1px solid var(--ln)}
+.scr .fx.n{border:0}
+
+/* كيبورد iOS عربي */
+.scr .kb{flex:none;direction:ltr;padding:9px 3px 34px;background:#d1d5db;color:#14181f;display:flex;flex-direction:column;gap:9px}
+.scr .kb div{display:flex;gap:5px;justify-content:center}
+.scr .kb span{flex:1;height:41px;display:grid;place-items:center;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898c90;font-size:19px;line-height:1}
+.scr .kb .a{background:#abb1ba;flex:1.5;font-size:14px}
+.scr .kb .sp{flex:5;font-size:14px}
+
+/* إشعارات شاشة القفل */
+.scr .lk{position:absolute;inset:0;z-index:0}
+.scr .lk::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,12,28,.28),rgba(6,12,28,.05) 40%,rgba(6,12,28,.4))}
+.scr .nt{display:flex;gap:11px;padding:13px;border-radius:22px;background:rgba(246,248,251,.9);color:#14181f}
+.scr .nt .ai{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;flex:none;color:#fff}
+
+/* أدوات المشرحة: النقاط المرقمة على الشاشة */
+.pin{position:absolute;z-index:3;display:grid;place-items:center;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--pc);color:#fff;font:700 14px/1 "Readex Pro",sans-serif;box-shadow:0 0 0 3px var(--paper),0 3px 8px rgba(13,20,34,.3);transition:transform .2s;pointer-events:none}
+.pin.on{transform:scale(1.28)}
+.spot{position:absolute;z-index:2;border-radius:14px;border:2.5px solid var(--pc);opacity:0;transition:opacity .18s;pointer-events:none}
+.spot.on{opacity:1}
+
+/* العنصر اللي توّه ظهر في الشاشة الحيّة */
+.fresh{animation:fresh 1.2s var(--ease)}
+@keyframes fresh{0%{opacity:0;transform:scale(.96)}30%{opacity:1;transform:none;box-shadow:0 0 0 4px #17a673}100%{box-shadow:0 0 0 4px transparent}}
